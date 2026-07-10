@@ -29,7 +29,7 @@ export function EqMark({
         draggable={false}
         className={clsx(
           "h-full w-auto select-none transition-opacity duration-500",
-          dark ? "opacity-0" : "opacity-100"
+          dark ? "opacity-0" : "opacity-100 dark:opacity-0"
         )}
       />
       {/* dark surfaces: white E + magenta q */}
@@ -41,7 +41,7 @@ export function EqMark({
         draggable={false}
         className={clsx(
           "absolute inset-0 h-full w-auto select-none transition-opacity duration-500",
-          dark ? "opacity-100" : "opacity-0"
+          dark ? "opacity-100" : "opacity-0 dark:opacity-100"
         )}
       />
     </span>

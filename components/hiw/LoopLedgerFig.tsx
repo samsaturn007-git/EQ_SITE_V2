@@ -50,7 +50,7 @@ export function LoopLedgerFig() {
         {/* the feedback arc over the top of the day */}
         <BeamPath id="ll-back" d={`M ${H(24)} 118 Q 380 26 ${H(0)} 118`} tone="emerald" opacity={0.25} dashed />
         <Pulse href="#ll-back" dur={7} delay={2} tone="emerald" glow="ll-glow" r={2.2} />
-        <text x={380} y={38} textAnchor="middle" fill="#5d636b" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
+        <text x={380} y={38} textAnchor="middle" className="fill-muted" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
           OUTCOMES FEED BACK — TOMORROW RUNS SMARTER
         </text>
 
@@ -64,7 +64,7 @@ export function LoopLedgerFig() {
             y1={128}
             x2={H(h)}
             y2={h % 6 === 0 ? 137 : 133}
-            stroke="#ced3ca"
+            className="stroke-line-strong"
             strokeWidth={h % 6 === 0 ? 1.2 : 0.8}
           />
         ))}
@@ -74,7 +74,7 @@ export function LoopLedgerFig() {
             x={H(h)}
             y={152}
             textAnchor="middle"
-            fill="#979da6"
+            className="fill-faint"
             fontSize="8.5"
             style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.1em" }}
           >
@@ -85,16 +85,15 @@ export function LoopLedgerFig() {
         {/* action lollipops + outcome rings */}
         {ACTIONS.map(([hour, stem, ringed], i) => (
           <g key={hour}>
-            <line x1={H(hour)} y1={128} x2={H(hour)} y2={128 - stem} stroke="#ced3ca" strokeWidth="1" />
+            <line x1={H(hour)} y1={128} x2={H(hour)} y2={128 - stem} className="stroke-line-strong" strokeWidth="1" />
             {ringed && (
-              <circle cx={H(hour)} cy={128 - stem} r={6} fill="none" stroke="#2f7d4f" strokeOpacity="0.55" strokeWidth="1.2" />
+              <circle cx={H(hour)} cy={128 - stem} r={6} fill="none" className="stroke-success" strokeOpacity="0.55" strokeWidth="1.2" />
             )}
             <circle
               cx={H(hour)}
               cy={128 - stem}
               r={2.6}
-              fill="#d97b29"
-              className="twinkle"
+              className="fill-accent twinkle"
               style={{ "--tw-d": `${(i % 5) * 0.7}s`, "--tw-o": 0.95 } as React.CSSProperties}
             />
           </g>
@@ -107,36 +106,36 @@ export function LoopLedgerFig() {
             <line x1={H(hour)} y1={105} x2={H(hour)} y2={128} stroke="#e32299" strokeOpacity="0.35" strokeWidth="1" />
           </g>
         ))}
-        <line x1={H(18.4)} y1={99} x2={H(18.4) + 26} y2={82} stroke="#ced3ca" strokeWidth="0.8" />
-        <text x={H(18.4) + 30} y={80} fill="#5d636b" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.12em" }}>
+        <line x1={H(18.4)} y1={99} x2={H(18.4) + 26} y2={82} className="stroke-line-strong" strokeWidth="0.8" />
+        <text x={H(18.4) + 30} y={80} className="fill-muted" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.12em" }}>
           YOUR EDIT → TRAINING SIGNAL
         </text>
 
         {/* A/B — campaigns testing themselves */}
-        <rect x={H(14.2) - 26} y={68} width={22} height={15} rx={7.5} fill="#ffffff" stroke="#e1e4dd" />
-        <text x={H(14.2) - 15} y={79} textAnchor="middle" fill="#2b2e33" fontSize="8.5" style={{ fontFamily: "var(--font-mono)" }}>
+        <rect x={H(14.2) - 26} y={68} width={22} height={15} rx={7.5} className="fill-card stroke-line" />
+        <text x={H(14.2) - 15} y={79} textAnchor="middle" className="fill-ink-soft" fontSize="8.5" style={{ fontFamily: "var(--font-mono)" }}>
           A
         </text>
-        <rect x={H(14.2) + 4} y={68} width={22} height={15} rx={7.5} fill="#ffffff" stroke="#e1e4dd" />
-        <text x={H(14.2) + 15} y={79} textAnchor="middle" fill="#2b2e33" fontSize="8.5" style={{ fontFamily: "var(--font-mono)" }}>
+        <rect x={H(14.2) + 4} y={68} width={22} height={15} rx={7.5} className="fill-card stroke-line" />
+        <text x={H(14.2) + 15} y={79} textAnchor="middle" className="fill-ink-soft" fontSize="8.5" style={{ fontFamily: "var(--font-mono)" }}>
           B
         </text>
-        <text x={H(14.2)} y={62} textAnchor="middle" fill="#5d636b" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.12em" }}>
+        <text x={H(14.2)} y={62} textAnchor="middle" className="fill-muted" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.12em" }}>
           CAMPAIGNS A/B THEMSELVES
         </text>
 
         {/* legend */}
         <g style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.12em" }}>
-          <circle cx={62} cy={186} r={2.6} fill="#d97b29" />
-          <text x={72} y={189} fill="#5d636b" fontSize="8">
+          <circle cx={62} cy={186} r={2.6} className="fill-accent" />
+          <text x={72} y={189} className="fill-muted" fontSize="8">
             ACTION LOGGED
           </text>
-          <circle cx={192} cy={186} r={5} fill="none" stroke="#2f7d4f" strokeOpacity="0.6" strokeWidth="1.2" />
-          <text x={203} y={189} fill="#5d636b" fontSize="8">
+          <circle cx={192} cy={186} r={5} fill="none" className="stroke-success" strokeOpacity="0.6" strokeWidth="1.2" />
+          <text x={203} y={189} className="fill-muted" fontSize="8">
             OUTCOME MEASURED
           </text>
           <rect x={342} y={183} width={5} height={5} transform="rotate(45 344.5 185.5)" fill="#e32299" opacity="0.85" />
-          <text x={354} y={189} fill="#5d636b" fontSize="8">
+          <text x={354} y={189} className="fill-muted" fontSize="8">
             OWNER EDIT
           </text>
         </g>

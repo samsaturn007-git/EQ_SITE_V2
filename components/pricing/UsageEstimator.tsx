@@ -12,9 +12,9 @@ import { TIERS, ESTIMATOR } from "@/content/pricing";
    ------------------------------------------------------------------ */
 /** Baseline monthly usage a "Steady" business consumes, per plan. */
 const BASE_USAGE: Record<string, number> = {
-  Starter: 1600,
-  Growth: 3800,
-  Scale: 7500,
+  Tropic: 1600,
+  Vertex: 4200,
+  Meridian: 7500,
 };
 /** Multiplier per busy-ness level: Quiet / Steady / Busy / Peak season. */
 const LEVEL_MULTIPLIER = [0.55, 1, 1.7, 2.6];
@@ -30,7 +30,7 @@ const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 export default function UsageEstimator() {
   const plans = TIERS.filter((t) => t.fee !== null);
-  const [planIdx, setPlanIdx] = useState(1); // Growth by default
+  const [planIdx, setPlanIdx] = useState(1); // Vertex by default
   const [level, setLevel] = useState(1); // Steady
 
   const plan = plans[planIdx];

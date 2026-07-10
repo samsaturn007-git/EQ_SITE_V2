@@ -9,10 +9,10 @@ export type WaMessage = {
 
 export const HERO = {
   eyebrow: "An applied AI lab · Bombay · 18.94°N",
-  h1: "The AI Back-Office Company Of Mumbai",
-  sub: "Marketing, sales, support, finance and daily operations — run by coordinated AI agents you command from WhatsApp, in your language. No new software to learn.",
-  manifesto:
-    "Agentic back-offices are on the horizon, and we're building them — for the city that never sleeps.",
+  h1: "The back-office your business could never afford.",
+  h1Accent: "Now it can.",
+  sub: "AI agents that run your marketing, sales, support, finance and daily operations — working around the clock, reporting to you on WhatsApp in your language.",
+  manifesto: "Built in Bombay, for the city that never sleeps.",
   sceneCaption: "Marine Drive, 7:12 PM. The lights come on; the city keeps working.",
   mock: [
     { from: "owner", text: "Sharma ji ka kitna baaki hai?", voiceNote: true },
@@ -30,15 +30,12 @@ export const HERO = {
   figCaption: "A finance agent, operated entirely from WhatsApp.",
 } as const;
 
-export const CREDIBILITY =
-  "Now onboarding our first design partners in Mumbai — cafés, boutiques, clinics and coaching institutes.";
-
 /** The Mumbai story — why this product belongs to this city. */
 export const MUMBAI = {
   eyebrow: "Why Mumbai",
   h2: "Built like the city it serves.",
   statement:
-    "Mumbai powers millions of dreams, and it never stops to rest. The 5:04 local pulls out of Churchgate before sunrise. Two lakh dabbas find the right desk by noon. Somewhere past midnight, a kitchen is still taking orders. Every one of those dreams runs on relentless, invisible coordination — and that is exactly what most small businesses have never been able to afford. Equator is made in this city, for this city: a back-office that works the way Mumbai does.",
+    "Mumbai never stops to rest. The 5:04 local, two lakh dabbas by noon, kitchens taking orders past midnight — it all runs on relentless, invisible coordination. The one thing small businesses could never afford. Equator is built in this city, for this city: a back-office that works the way Mumbai does.",
   highlight: ["never", "stops", "to", "rest."],
   clockTitle: "The city's clock",
   nowLabel: "The city is here",
@@ -62,24 +59,16 @@ export const MUMBAI = {
     "Pharmacies",
     "Travel agents",
   ],
-  tickerCaption: CREDIBILITY,
 } as const;
 
 /** Cofounder-style product explanation — the orchestration layer. */
 export const ORCHESTRATION = {
   eyebrow: "The product",
-  h2: "One brain. Five departments. Zero new software.",
+  h2: "Your whole back-office, run by AI — from WhatsApp.",
   intro:
-    "Most tools hand you another dashboard to babysit. Equator is an agent orchestration layer: specialised agents for marketing, sales, support, finance and operations that share a single memory of your business — coordinated by one brain, reporting to you on WhatsApp.",
+    "Most tools hand you another dashboard to babysit. Equator gives you specialised AI agents for marketing, sales, support, finance and operations that share one memory of your business — coordinated by one brain, reporting to you on WhatsApp.",
   hub: "Equator OS",
   nodes: ["Marketing", "Sales", "Support", "Finance", "Ops"],
-  /* editorial plate labels — the section reads as numbered figures */
-  plates: {
-    board: "The orchestration board",
-    night: "The night shift",
-    roster: "The staff",
-    control: "The control surface",
-  },
   legend: [
     { tone: "gold", label: "Your command, going out" },
     { tone: "emerald", label: "Reports, coming back" },
@@ -213,7 +202,6 @@ export const HOW_IT_WORKS = {
       body: "Every action and its result is measured. What converts gets repeated; what doesn't gets dropped. Your Equator is smarter every week — and it only knows your business.",
     },
   ],
-  figCaption: "The learning loop",
 } as const;
 
 export const AGENTS = {
@@ -260,10 +248,22 @@ export const AGENTS = {
 
 export const CAFE_STORY = {
   h2: "What it looks like — a café in Mumbai.",
-  paragraphs: [
-    'Morning: a regular hasn\'t visited in three weeks. The CRM agent notices and sends a "we miss you" offer — before the owner has finished opening up. Eleven "veg options hai?" DMs from last night are already answered.',
-    "Afternoon: the content agent drafts a rainy-day filter-coffee post in the café's own Hinglish voice. The owner replies ✅ from the counter. A new Google review comes in; a reply is drafted in seconds.",
-    'Evening: payouts from Zomato and Razorpay are reconciled against the books. One number on WhatsApp: today\'s sales, this week vs last. And one suggestion: "Cold-brew buyers return twice as often — promote it this weekend."',
+  moments: [
+    {
+      lead: "The day starts answered.",
+      depts: "CRM · Support",
+      body: 'A regular hasn\'t visited in three weeks — the CRM agent notices and sends a "we miss you" offer before the shutters are up. Eleven overnight "veg options hai?" DMs are already answered.',
+    },
+    {
+      lead: "The brand keeps posting.",
+      depts: "Marketing · Reviews",
+      body: "The content agent drafts a rainy-day filter-coffee post in the café's own Hinglish voice; the owner sends one ✅ from the counter. A new Google review comes in — a reply is drafted in seconds.",
+    },
+    {
+      lead: "The books close themselves.",
+      depts: "Finance · Insight",
+      body: 'Zomato and Razorpay payouts are reconciled against the books. One number lands on WhatsApp — today\'s sales, this week vs last — and one suggestion: "Cold-brew buyers return twice as often. Promote it this weekend."',
+    },
   ],
   close:
     "The owner never opened a dashboard. The café ran like it had a full back-office team — because it did.",
@@ -339,5 +339,5 @@ export const COMPARISON = {
 export const FINAL_CTA = {
   kicker: "Powering the dreams of a city that never sleeps",
   h2: "Give your business the team it could never afford.",
-  sub: "We're onboarding a small number of Mumbai design partners. First month hands-on, results in weeks.",
+  sub: "We're opening Equator to our first 95 businesses. Founder-led onboarding, hands-on first month, results in weeks.",
 } as const;

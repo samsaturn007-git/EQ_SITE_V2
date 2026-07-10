@@ -12,9 +12,33 @@
  */
 
 export const BEAM_TONES = {
-  gold: { line: "#f5b942", pulse: "#ffd98a", core: "#fff6dd" },
-  emerald: { line: "#34d399", pulse: "#6ee7b7", core: "#ecfdf5" },
-  ink: { line: "#979da6", pulse: "#5d636b", core: "#2b2e33" },
+  // pulse/core resolve via style (not attrs) so they can ride CSS custom
+  // properties: the fallbacks are the pale night registers, and a
+  // .night-adaptive section re-inks them for paper in light mode
+  // (--beam-*-pulse/core in globals.css).
+  gold: {
+    line: "#e32299",
+    pulse: "var(--beam-gold-pulse, #f9a8d8)",
+    core: "var(--beam-gold-core, #fff0f8)",
+  },
+  violet: {
+    line: "#8b5cf6",
+    pulse: "var(--beam-violet-pulse, #c4b5fd)",
+    core: "var(--beam-violet-core, #f5f3ff)",
+  },
+  marigold: {
+    line: "#f5a623",
+    pulse: "var(--beam-marigold-pulse, #fcd28a)",
+    core: "var(--beam-marigold-core, #fff8ec)",
+  },
+  emerald: {
+    line: "#34d399",
+    pulse: "var(--beam-emerald-pulse, #6ee7b7)",
+    core: "var(--beam-emerald-core, #ecfdf5)",
+  },
+  // the ink tone rides the theme tokens directly — a near-black core
+  // would vanish on the dark paper.
+  ink: { line: "#979da6", pulse: "var(--color-muted)", core: "var(--color-ink)" },
 } as const;
 
 export type BeamTone = keyof typeof BEAM_TONES;
@@ -90,13 +114,13 @@ export function Pulse({
   return (
     <g>
       {/* halo */}
-      <circle r={r * 2.1} fill={t.pulse} opacity={0.28} filter={glow ? `url(#${glow})` : undefined}>
+      <circle r={r * 2.1} style={{ fill: t.pulse }} opacity={0.28} filter={glow ? `url(#${glow})` : undefined}>
         <animateMotion dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" {...motionProps}>
           <mpath href={href} />
         </animateMotion>
       </circle>
       {/* core */}
-      <circle r={r * 0.55} fill={t.core}>
+      <circle r={r * 0.55} style={{ fill: t.core }}>
         <animateMotion dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" {...motionProps}>
           <mpath href={href} />
         </animateMotion>
@@ -125,10 +149,24 @@ export function NodeChip({
   tone?: "night" | "paper" | "hub";
   dotTone?: BeamTone;
 }) {
-  const fill = tone === "paper" ? "#ffffff" : tone === "hub" ? "#0d1526" : "#131d33";
-  const strokeC = tone === "paper" ? "#e1e4dd" : tone === "hub" ? "rgba(245,185,66,0.55)" : "#1d2942";
-  const text = tone === "paper" ? "#17181a" : "#f2f0e9";
-  const subText = tone === "paper" ? "#5d636b" : "#8b98b4";
+  // All tones ride CSS tokens (style, not attrs — presentation attributes
+  // can't resolve var()). Night/hub chips read the night-* tokens: globally
+  // those are the same in both themes, but inside a .night-adaptive section
+  // they re-resolve to paper in light mode so the board follows the theme.
+  const fill =
+    tone === "paper"
+      ? "var(--color-card)"
+      : tone === "hub"
+        ? "var(--color-night-2)"
+        : "var(--color-night-3)";
+  const strokeC =
+    tone === "paper"
+      ? "var(--color-line)"
+      : tone === "hub"
+        ? "rgba(227,34,153,0.55)"
+        : "var(--color-night-line)";
+  const text = tone === "paper" ? "var(--color-ink)" : "var(--color-night-ink)";
+  const subText = tone === "paper" ? "var(--color-muted)" : "var(--color-night-muted)";
   return (
     <g>
       <rect
@@ -137,8 +175,7 @@ export function NodeChip({
         width={w}
         height={h}
         rx={h / 2}
-        fill={fill}
-        stroke={strokeC}
+        style={{ fill, stroke: strokeC }}
         strokeWidth={tone === "hub" ? 1.4 : 1}
       />
       {dotTone && (
@@ -153,10 +190,9 @@ export function NodeChip({
         x={x + (dotTone ? 7 : 0)}
         y={y + (sub ? -1 : 4)}
         textAnchor="middle"
-        fill={text}
         fontSize="12"
         fontWeight={500}
-        style={{ fontFamily: "var(--font-sans)", letterSpacing: "-0.1px" }}
+        style={{ fill: text, fontFamily: "var(--font-sans)", letterSpacing: "-0.1px" }}
       >
         {label}
       </text>
@@ -165,9 +201,9 @@ export function NodeChip({
           x={x}
           y={y + 12}
           textAnchor="middle"
-          fill={subText}
           fontSize="8.5"
           style={{
+            fill: subText,
             fontFamily: "var(--font-mono)",
             letterSpacing: "0.08em",
             textTransform: "uppercase",

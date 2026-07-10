@@ -2,6 +2,8 @@
 
 import { ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { WaitlistContext } from "./waitlist-context";
 import { WaitlistForm } from "./WaitlistForm";
 import { WAITLIST } from "@/content/waitlist";
@@ -62,9 +64,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
                       aria-label="Close"
                       className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:text-ink"
                     >
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                        <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                      </svg>
+                      <HugeiconsIcon icon={Cancel01Icon} size={14} strokeWidth={1.5} aria-hidden />
                     </button>
                   </div>
                 </div>

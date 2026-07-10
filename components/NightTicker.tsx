@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { PlayIcon, PauseIcon } from "@hugeicons/core-free-icons";
 import { RailTrack } from "@/components/ui/atoms";
 
 /**
@@ -70,14 +72,9 @@ export default function NightTicker({
           className="absolute right-3 top-1/2 z-10 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-night-line bg-night-2/90 text-night-muted transition-colors hover:border-gold hover:text-gold"
         >
           {paused ? (
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden>
-              <path d="M2 1l7 4-7 4V1z" />
-            </svg>
+            <HugeiconsIcon icon={PlayIcon} size={12} strokeWidth={2} aria-hidden />
           ) : (
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden>
-              <rect x="1.5" y="1" width="2.4" height="8" rx="0.6" />
-              <rect x="6.1" y="1" width="2.4" height="8" rx="0.6" />
-            </svg>
+            <HugeiconsIcon icon={PauseIcon} size={12} strokeWidth={2} aria-hidden />
           )}
         </button>
       )}

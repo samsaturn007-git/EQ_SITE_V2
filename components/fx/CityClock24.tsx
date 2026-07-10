@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import clsx from "clsx";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Location01Icon } from "@hugeicons/core-free-icons";
 import { ISTClock } from "@/components/fx/LiveClock";
 
 /**
@@ -57,9 +59,10 @@ function activeFact(facts: readonly Fact[], now: number): number {
   return best === -1 ? latest : best;
 }
 
-/* the sky, hour by hour — night, dawn gold, pale noon, dusk coral, night */
+/* the sky, hour by hour — plum night, violet pre-dawn, marigold sunrise,
+   pale noon, golden hour, coral sunset, pink dusk, plum night */
 const SKY =
-  "linear-gradient(90deg, #131d33 0%, #131d33 17%, #f5b942 24%, #fdf3dd 40%, #fdf3dd 60%, #f5b942 74%, #e05033 80%, #131d33 87%, #131d33 100%)";
+  "linear-gradient(90deg, #1a1420 0%, #1a1420 14%, #8b5cf6 20%, #f5a623 27%, #fdf3dd 40%, #fdf3dd 60%, #f5a623 71%, #ff6a4d 77%, #e32299 83%, #1a1420 90%, #1a1420 100%)";
 
 export function CityClock24({
   facts,
@@ -89,7 +92,6 @@ export function CityClock24({
           {title}
         </span>
         <span className="flex items-center gap-2">
-          <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-accent" />
           <ISTClock prefix="IST " className="font-mono text-xs text-accent" />
         </span>
       </div>
@@ -111,7 +113,7 @@ export function CityClock24({
           {facts.map((f) => (
             <span
               key={f.time}
-              className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-ink/60 bg-gold shadow-[0_0_6px_rgba(245,185,66,0.8)]"
+              className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-ink/60 bg-gold shadow-[0_0_6px_rgba(227,34,153,0.8)]"
               style={{ left: `${(toMinutes(f.time) / 1440) * 100}%` }}
             />
           ))}
@@ -121,7 +123,7 @@ export function CityClock24({
               className="absolute inset-y-0 w-px bg-ink"
               style={{ left: `${nowPct}%` }}
             >
-              <span className="absolute -top-px left-1/2 size-[7px] -translate-x-1/2 rounded-full bg-ink shadow-[0_0_8px_rgba(245,185,66,0.9)]" />
+              <span className="absolute -top-px left-1/2 size-[7px] -translate-x-1/2 rounded-full bg-ink" />
             </span>
           )}
         </div>
@@ -133,7 +135,13 @@ export function CityClock24({
               left: `clamp(5.5rem, ${nowPct}%, calc(100% - 5.5rem))`,
             }}
           >
-            <span className="size-1 rounded-full bg-accent" />
+            <HugeiconsIcon
+              icon={Location01Icon}
+              size={11}
+              strokeWidth={2}
+              className="shrink-0 text-accent"
+              aria-hidden
+            />
             {nowLabel}
           </span>
         )}
@@ -178,7 +186,6 @@ export function CityClock24({
               <p className="body-tight mt-2 text-muted">{f.text}</p>
               {isNow && (
                 <span className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[0.56rem] uppercase tracking-[0.18em] text-accent">
-                  <span aria-hidden className="size-1 animate-pulse rounded-full bg-accent" />
                   last stop passed
                 </span>
               )}

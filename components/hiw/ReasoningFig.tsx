@@ -34,18 +34,18 @@ export function ReasoningFig() {
         <BeamPath id="rs-deep" d="M 318 192 Q 392 250 464 250" tone="gold" opacity={0.4} />
         <BeamPath id="rs-fast-out" d="M 658 90 H 714" tone="ink" opacity={0.3} />
         <BeamPath id="rs-deep-out" d="M 658 250 H 714" tone="ink" opacity={0.3} />
-        <polygon points="714,85.5 723,90 714,94.5" fill="#979da6" />
-        <polygon points="714,245.5 723,250 714,254.5" fill="#979da6" />
-        <text x={738} y={80} textAnchor="middle" fill="#979da6" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
+        <polygon points="714,85.5 723,90 714,94.5" className="fill-faint" />
+        <polygon points="714,245.5 723,250 714,254.5" className="fill-faint" />
+        <text x={738} y={80} textAnchor="middle" className="fill-faint" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
           WORK
         </text>
-        <text x={738} y={90} textAnchor="middle" fill="#979da6" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
+        <text x={738} y={90} textAnchor="middle" className="fill-faint" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
           OUT
         </text>
-        <text x={738} y={240} textAnchor="middle" fill="#979da6" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
+        <text x={738} y={240} textAnchor="middle" className="fill-faint" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
           WORK
         </text>
-        <text x={738} y={250} textAnchor="middle" fill="#979da6" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
+        <text x={738} y={250} textAnchor="middle" className="fill-faint" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
           OUT
         </text>
 
@@ -68,17 +68,17 @@ export function ReasoningFig() {
           height={56}
           rx={10}
           transform="rotate(45 290 170)"
-          fill="#0d1526"
-          stroke="rgba(245,185,66,0.55)"
+          fill="#141016"
+          stroke="rgba(227,34,153,0.55)"
           strokeWidth={1.3}
         />
-        <text x={290} y={166} textAnchor="middle" fill="#f5b942" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.18em" }}>
+        <text x={290} y={166} textAnchor="middle" fill="#e32299" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.18em" }}>
           THE
         </text>
         <text x={290} y={178} textAnchor="middle" fill="#f2f0e9" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.18em" }}>
           BRAIN
         </text>
-        <text x={290} y={224} textAnchor="middle" fill="#5d636b" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
+        <text x={290} y={224} textAnchor="middle" className="fill-muted" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
           ROUTES EVERY TASK
         </text>
 
@@ -87,7 +87,7 @@ export function ReasoningFig() {
         <NodeChip x={560} y={250} w={192} h={44} label="Frontier reasoning" sub="Hard judgment · Claude" tone="hub" dotTone="gold" />
 
         {/* ---- the loop every agent walks ---- */}
-        <text x={170} y={278} fill="#5d636b" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
+        <text x={170} y={278} className="fill-muted" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
           EVERY AGENT WORKS THE SAME LOOP
         </text>
         <BeamPath id="rs-loop" d="M 170 300 H 688" tone="ink" opacity={0.28} />
@@ -98,12 +98,12 @@ export function ReasoningFig() {
           const x = 222 + i * 138;
           return (
             <g key={l}>
-              <rect x={x - 52} y={287} width={104} height={26} rx={13} fill="#ffffff" stroke="#e1e4dd" />
+              <rect x={x - 52} y={287} width={104} height={26} rx={13} className="fill-card stroke-line" />
               <text
                 x={x}
                 y={304}
                 textAnchor="middle"
-                fill="#2b2e33"
+                className="fill-ink-soft"
                 fontSize="10.5"
                 style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}
               >
@@ -112,7 +112,7 @@ export function ReasoningFig() {
             </g>
           );
         })}
-        <text x={429} y={368} textAnchor="middle" fill="#979da6" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
+        <text x={429} y={368} textAnchor="middle" className="fill-faint" fontSize="8" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
           WHAT IT OBSERVES FEEDS THE NEXT PLAN
         </text>
       </svg>

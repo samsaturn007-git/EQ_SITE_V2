@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/atoms";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppMock } from "@/components/mocks/WhatsAppMock";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { SecurityCheckIcon } from "@hugeicons/core-free-icons";
 import { OrgBrainFig } from "@/components/hiw/OrgBrainFig";
 import { ReasoningFig } from "@/components/hiw/ReasoningFig";
 import { LoopLedgerFig } from "@/components/hiw/LoopLedgerFig";
@@ -200,21 +202,20 @@ export default function HowItWorksPage() {
           <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2 md:gap-5">
             {GUARDRAILS.bullets.map((b, i) => (
               <Reveal key={i} delay={i * 0.07}>
-                {/* each rule is a signal post: numbered plate + breathing lamp */}
+                {/* each rule is a signal post: numbered plate + shield mark */}
                 <div className="card card-brutal relative h-full p-6 pt-5">
                   <div className="mb-3.5 flex items-center justify-between border-b border-dashed border-line pb-3">
                     <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-faint">
                       Rule 0{i + 1}
                     </span>
-                    <span
-                      aria-hidden
-                      className="size-2 rounded-full"
+                    <HugeiconsIcon
+                      icon={SecurityCheckIcon}
+                      size={16}
+                      strokeWidth={1.8}
                       style={{
-                        background: i % 2 === 0 ? "var(--color-gold)" : "var(--color-success)",
-                        boxShadow: `0 0 8px ${i % 2 === 0 ? "rgba(245,185,66,0.8)" : "rgba(47,125,79,0.6)"}`,
-                        animation: "signal-breathe 3.2s ease-in-out infinite",
-                        animationDelay: `${i * 0.8}s`,
+                        color: i % 2 === 0 ? "var(--color-gold)" : "var(--color-success)",
                       }}
+                      aria-hidden
                     />
                   </div>
                   <p className="relative leading-relaxed text-ink-soft">{b}</p>

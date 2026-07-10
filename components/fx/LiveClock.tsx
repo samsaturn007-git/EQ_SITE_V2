@@ -17,25 +17,6 @@ const IST_FMT = new Intl.DateTimeFormat("en-GB", {
   hour12: false,
 });
 
-/** Hour of day in Mumbai, 0–23. */
-export function istHour(date = new Date()): number {
-  return parseInt(
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      hour12: false,
-    }).format(date),
-    10
-  );
-}
-
-/** Factual day-part line for the status rows. */
-export function cityStatus(hour: number): string {
-  if (hour >= 5 && hour < 11) return "The city is waking";
-  if (hour >= 11 && hour < 19) return "The city is working";
-  return "The city is awake";
-}
-
 export function ISTClock({
   className,
   prefix = "",

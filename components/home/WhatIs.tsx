@@ -31,8 +31,13 @@ function GhostIndex({ n }: { n: number }) {
 
 export default function WhatIs() {
   return (
-    <Section>
-      <Container>
+    <Section className="overflow-hidden">
+      {/* blueprint crosshatch — the company being drafted */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-crosshatch opacity-30 mask-fade-b"
+      />
+      <Container className="relative">
         <StationHead label="What Equator is" glyph="dabba" meta="ALL STOPS" />
 
         <div className="mt-12 grid items-center gap-12 md:mt-16 lg:grid-cols-2 lg:gap-16">

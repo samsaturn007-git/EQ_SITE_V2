@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/ui/atoms";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsAppButton, WaitlistButton } from "@/components/ui/Button";
+import { WaitlistButton, ContactButton } from "@/components/ui/Button";
 import Magnetic from "@/components/fx/Magnetic";
 import LiquidGlass from "@/components/fx/LiquidGlass";
 import { FINAL_CTA } from "@/content/home";
@@ -65,11 +65,13 @@ export default function CTABand({
       {/* midnight scrim: darkest top (behind copy), warm reveal low, blends to footer */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-night/95 via-night/70 to-night/90" />
       <div className="pointer-events-none absolute inset-0 bg-night/25" />
-      {/* amber horizon glow */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(70%_100%_at_50%_100%,rgba(245,185,66,0.18),transparent)]" />
+      {/* sunset horizon glow — pink low, a violet dusk settling from the right */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(70%_100%_at_50%_100%,rgba(227,34,153,0.18),transparent)]" />
+      <div className="pointer-events-none absolute right-[6%] top-0 h-72 w-[28rem] rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.12),transparent)]" />
       {/* streetlight orb behind the headline (static — an animated blur here
           would keep the compositor busy on every route) */}
       <div className="orb left-1/2 top-8 h-72 w-[36rem] -translate-x-1/2 opacity-60" />
+      <div className="orb orb-ember -left-20 bottom-0 h-56 w-80 opacity-60" />
       {/* film grain */}
       <div className="grain-night pointer-events-none absolute inset-0" />
 
@@ -94,7 +96,7 @@ export default function CTABand({
               </p>
               <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Magnetic>
-                  <WhatsAppButton source={source} variant="cream" size="lg" />
+                  <ContactButton source={source} variant="cream" size="lg" />
                 </Magnetic>
                 <Magnetic>
                   <WaitlistButton source={source} variant="ghost-dark" size="lg" />

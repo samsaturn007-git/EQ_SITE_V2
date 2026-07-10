@@ -28,15 +28,16 @@ function splitFigure(point: string): [string, string] {
 
 type Column = (typeof COMPARISON.columns)[number];
 
-/** An ordinary single — paper stock, tilted, fare slashed through. */
+/** An ordinary single — worn paper stock: tilted, torn, creased, stained. */
 function OrdinaryTicket({ col, tilt }: { col: Column; tilt: number }) {
   const [figure, unit] = splitFigure(col.points[0]);
   const rest = col.points.slice(1);
   return (
     <div
-      className="relative flex h-full flex-col overflow-hidden rounded-lg border border-line-strong bg-card shadow-[0_18px_40px_-24px_rgba(11,12,14,0.35)] transition-transform duration-500 hover:!rotate-0"
+      className="ticket-worn-wrap h-full transition-transform duration-500 hover:!rotate-0"
       style={{ rotate: `${tilt}deg` }}
     >
+      <div className="ticket-worn relative flex h-full flex-col overflow-hidden rounded-lg border border-line-strong bg-card">
       {/* punched edge — colored with the section paper so it reads cut-out */}
       <span aria-hidden className="perf-y left-0 hidden bg-paper md:block" />
       {/* ticket header */}
@@ -78,11 +79,12 @@ function OrdinaryTicket({ col, tilt }: { col: Column; tilt: number }) {
         ))}
       </ul>
       {/* stub */}
-      <div className="flex items-center justify-between gap-4 border-t border-dashed border-line-strong px-5 py-3 md:pl-7">
+      <div className="flex items-center justify-between gap-4 border-t border-dashed border-line-strong px-5 py-3 pb-4 md:pl-7">
         <span aria-hidden className="barcode h-5 w-20 text-line-strong" />
         <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-faint">
           {col.ticket.note}
         </span>
+      </div>
       </div>
     </div>
   );
@@ -93,7 +95,7 @@ function FirstClassPass({ col }: { col: Column }) {
   const [figure, unit] = splitFigure(col.points[0]);
   const rest = col.points.slice(1);
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-gold/50 bg-night text-night-ink shadow-[0_30px_80px_-30px_rgba(245,185,66,0.4),0_18px_44px_-20px_rgba(0,0,0,0.55)] md:-translate-y-3 md:scale-[1.03]">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-gold/50 bg-night text-night-ink shadow-[0_30px_80px_-30px_rgba(227,34,153,0.4),0_18px_44px_-20px_rgba(0,0,0,0.55)] md:-translate-y-3 md:scale-[1.03]">
       {/* sunset foil strip along the top edge */}
       <span aria-hidden className="bg-sunset absolute inset-x-0 top-0 h-1" />
       {/* punched edge + punch hole */}
@@ -144,7 +146,7 @@ function FirstClassPass({ col }: { col: Column }) {
           >
             <span
               aria-hidden
-              className="size-1.5 shrink-0 rotate-45 bg-gold shadow-[0_0_6px_rgba(245,185,66,0.8)]"
+              className="size-1.5 shrink-0 rotate-45 bg-gold shadow-[0_0_6px_rgba(227,34,153,0.8)]"
             />
             {p}
           </li>
@@ -163,8 +165,13 @@ function FirstClassPass({ col }: { col: Column }) {
 
 export default function Comparison() {
   return (
-    <Section>
-      <Container>
+    <Section className="overflow-hidden">
+      {/* punched chads — confetti under the fare board */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-perf-dots opacity-35 mask-fade-t"
+      />
+      <Container className="relative">
         <StationHead label="Why now" glyph="rupee" meta="THE NEW MATH" />
 
         <div className="relative mt-12 md:mt-16">

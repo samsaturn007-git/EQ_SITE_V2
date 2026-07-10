@@ -1,4 +1,6 @@
 import clsx from "clsx";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { SunriseIcon, Sun03Icon, Moon02Icon } from "@hugeicons/core-free-icons";
 import {
   Container,
   Section,
@@ -20,37 +22,24 @@ import { CAFE_STORY } from "@/content/home";
  */
 
 const PERIODS = [
-  { time: "08:00", label: "Morning", color: "#f5b942" },
-  { time: "14:00", label: "Afternoon", color: "#d97b29" },
-  { time: "21:30", label: "Evening", color: "#131d33" },
+  { time: "08:00", label: "Morning", color: "#e8930c" },
+  { time: "14:00", label: "Afternoon", color: "#e32299" },
+  { time: "21:30", label: "Evening", color: "#6d3ee0" },
 ] as const;
 
 /* small sky glyphs — sunrise, high sun, moon */
+const PERIOD_ICONS = [SunriseIcon, Sun03Icon, Moon02Icon];
+
 function PeriodGlyph({ i, color }: { i: number; color: string }) {
-  const common = {
-    fill: "none",
-    stroke: color,
-    strokeWidth: 1.6,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-  const glyphs = [
-    // sunrise over a line
-    <svg key="0" viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-      <path d="M4 17h16M8 17a4 4 0 0 1 8 0" {...common} />
-      <path d="M12 8V5M6.5 10.5 5 9M17.5 10.5 19 9" {...common} />
-    </svg>,
-    // full sun
-    <svg key="1" viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-      <circle cx="12" cy="12" r="4" {...common} />
-      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" {...common} />
-    </svg>,
-    // crescent
-    <svg key="2" viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" {...common} />
-    </svg>,
-  ];
-  return glyphs[i];
+  return (
+    <HugeiconsIcon
+      icon={PERIOD_ICONS[i]}
+      size={18}
+      strokeWidth={1.6}
+      style={{ color }}
+      aria-hidden
+    />
+  );
 }
 
 /** The afternoon's artefact: a review lands, a reply is already drafted. */
@@ -68,7 +57,6 @@ function ReviewCard() {
       </div>
       <p className="mt-3 text-[0.85rem] leading-relaxed text-ink-soft">{r.text}</p>
       <div className="mt-3 flex items-center gap-2 rounded-lg bg-paper-2 px-3 py-2">
-        <span aria-hidden className="size-1.5 shrink-0 animate-pulse rounded-full bg-accent" />
         <span className="text-[0.78rem] font-medium text-muted">{r.drafted}</span>
       </div>
     </div>
@@ -77,8 +65,13 @@ function ReviewCard() {
 
 export default function CafeStory() {
   return (
-    <Section tone="paper-2">
-      <Container>
+    <Section tone="paper-2" className="overflow-hidden">
+      {/* security print — fine ticket diagonals over the café's day */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-diag opacity-40 mask-fade-b"
+      />
+      <Container className="relative">
         <StationHead label="A day with Equator" glyph="chai" meta="BOMBAY, 24H" />
         <div className="relative mt-10">
           <Heading
@@ -89,18 +82,18 @@ export default function CafeStory() {
         </div>
 
         <div className="relative mt-14">
-          {/* the day-rail: dawn gold → saffron noon → night */}
+          {/* the day-rail: marigold dawn → pink afternoon → violet dusk → night */}
           <span
             aria-hidden
             className="absolute bottom-10 left-[9px] top-2 w-[3px] rounded-full opacity-80"
             style={{
               background:
-                "linear-gradient(180deg, #f5b942 0%, #d97b29 42%, #e05033 66%, #131d33 100%)",
+                "linear-gradient(180deg, #f5a623 0%, #ff6a4d 28%, #e32299 52%, #8b5cf6 78%, #1d1621 100%)",
             }}
           />
 
           <div className="space-y-16">
-            {CAFE_STORY.paragraphs.map((p, i) => {
+            {CAFE_STORY.moments.map((m, i) => {
               const period = PERIODS[i];
               return (
                 <div
@@ -131,18 +124,24 @@ export default function CafeStory() {
                       <span className="translate-y-[1px]">
                         <PeriodGlyph i={i} color={i === 2 ? "#5d636b" : period.color} />
                       </span>
+                      <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-saffron">
+                        {period.label}
+                      </span>
                     </div>
-                    <p className="mt-1.5 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-saffron">
-                      {period.label}
-                    </p>
                     <Reveal delay={0.05}>
+                      <h3 className="display mt-4 text-[clamp(1.35rem,2.6vw,1.8rem)] leading-tight text-ink">
+                        {m.lead}
+                      </h3>
+                      <p className="mt-1.5 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-faint">
+                        On shift — {m.depts}
+                      </p>
                       <p
                         className={clsx(
                           "mt-3 max-w-[58ch] text-pretty leading-relaxed text-ink-soft",
                           i === 0 && "dropcap"
                         )}
                       >
-                        {p.replace(/^(Morning|Afternoon|Evening):\s*/, "")}
+                        {m.body}
                       </p>
                     </Reveal>
                   </div>

@@ -2,26 +2,19 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import { Container } from "@/components/ui/atoms";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsAppButton } from "@/components/ui/Button";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { WAITLIST } from "@/content/waitlist";
 
 export const metadata: Metadata = {
   title: "Waitlist",
   description:
-    "Be one of Equator's first fifty design partners — founder-led onboarding, launch pricing locked for a year, and a direct line to the team.",
+    "Be one of Equator's first 95 businesses — founder-led onboarding, launch pricing locked for a year, and a direct line to the team.",
 };
 
 export default function WaitlistPage() {
   return (
     <>
-      <PageHero route="WAITLIST" eyebrow="Waitlist" h1={WAITLIST.h1} sub={WAITLIST.sub}>
-        <Reveal delay={0.22}>
-          <div className="mt-8 flex justify-center">
-            <WhatsAppButton source="waitlist-hero" />
-          </div>
-        </Reveal>
-      </PageHero>
+      <PageHero route="WAITLIST" eyebrow="Waitlist" h1={WAITLIST.h1} sub={WAITLIST.sub} />
       <section className="pb-20 md:pb-28">
         <Container size="narrow">
           <Reveal y={20}>

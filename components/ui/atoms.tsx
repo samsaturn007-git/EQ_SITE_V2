@@ -1,5 +1,20 @@
 import { CSSProperties, ReactNode, useId } from "react";
 import clsx from "clsx";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  ArrowRight01Icon,
+  Train01Icon,
+  Package01Icon,
+  TeaIcon,
+  InternetAntenna01Icon,
+  Layers01Icon,
+  RepeatIcon,
+  RupeeIcon,
+  HierarchyIcon,
+  SecurityCheckIcon,
+  Plug01Icon,
+  BulbIcon,
+} from "@hugeicons/core-free-icons";
 
 /** Centered max-width container. PRD max content width: 1120px. */
 export function Container({
@@ -60,7 +75,7 @@ export function Tag({
   const tones: Record<string, string> = {
     default: "bg-paper-2 text-muted border-line",
     accent: "bg-accent-soft text-accent-deep border-accent/25",
-    saffron: "bg-saffron-soft text-[#8a4c14] border-saffron/30",
+    saffron: "bg-saffron-soft text-[#8a4c14] dark:text-marigold border-saffron/30",
     dark: "bg-night text-night-ink border-night-line",
   };
   return (
@@ -123,21 +138,13 @@ export function ArrowLink({
       )}
     >
       {children}
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
+      <HugeiconsIcon
+        icon={ArrowRight01Icon}
+        size={16}
+        strokeWidth={1.5}
+        aria-hidden
         className="translate-x-0 transition-transform duration-300 group-hover:translate-x-1"
-      >
-        <path
-          d="M3 8h10M9 4l4 4-4 4"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      />
     </a>
   );
 }
@@ -207,115 +214,29 @@ export type BoardGlyphName =
   | "plug"
   | "bulb";
 
-/* Hand-drawn 24px stroke glyphs — Mumbai objects + product verbs. */
-const BOARD_GLYPHS: Record<BoardGlyphName, ReactNode> = {
-  // local train, face-on
-  train: (
-    <>
-      <rect x="4.5" y="3" width="15" height="14.5" rx="3.5" />
-      <rect x="7.5" y="6" width="9" height="3.5" rx="1" />
-      <circle cx="12" cy="13.5" r="1.3" />
-      <path d="M7 17.5 5.5 20.5M17 17.5l1.5 3M8.5 20.5h7" />
-    </>
-  ),
-  // dabbawala tiffin stack
-  dabba: (
-    <>
-      <path d="M9.5 5.5c0-2.6 5-2.6 5 0" />
-      <rect x="6.5" y="5.5" width="11" height="4" rx="1" />
-      <rect x="6.5" y="10" width="11" height="4" rx="1" />
-      <rect x="6.5" y="14.5" width="11" height="4" rx="1" />
-    </>
-  ),
-  // cutting-chai glass
-  chai: (
-    <>
-      <path d="M7.5 4.5h9l-1.2 15h-6.6l-1.2-15z" />
-      <path d="M8.3 9.5h7.4" />
-      <path d="M10.3 1c.7.6.7 1.1 0 1.7M13.7 1c.7.6.7 1.1 0 1.7" />
-    </>
-  ),
-  // signal mast, broadcasting
-  mast: (
-    <>
-      <path d="M12 21V7.5" />
-      <circle cx="12" cy="5" r="2" />
-      <path d="M16.5 2.5a7 7 0 0 1 0 5M7.5 2.5a7 7 0 0 0 0 5" />
-      <path d="M8 21h8" />
-    </>
-  ),
-  // the stack — layered plates
-  stack: (
-    <>
-      <path d="M12 3.5 20 8l-8 4.5L4 8l8-4.5z" />
-      <path d="M4 12.5l8 4.5 8-4.5" />
-      <path d="M4 16.5 12 21l8-4.5" />
-    </>
-  ),
-  // learning loop
-  loop: (
-    <>
-      <path d="M18.5 12a6.5 6.5 0 1 1-1.9-4.6" />
-      <path d="M18.8 3.6v4.2h-4.2" />
-    </>
-  ),
-  // rupee
-  rupee: (
-    <>
-      <path d="M7.5 4.5h9M7.5 8.5h9" />
-      <path d="M9 4.5c5.5 0 5.5 8-1 8H7.5l7.5 8" />
-    </>
-  ),
-  // the org brain — hub + linked nodes
-  graph: (
-    <>
-      <circle cx="12" cy="12" r="2.6" />
-      <circle cx="5" cy="6" r="1.6" />
-      <circle cx="19" cy="6" r="1.6" />
-      <circle cx="5" cy="18" r="1.6" />
-      <circle cx="19" cy="18" r="1.6" />
-      <path d="M6.3 7.1 9.9 10M17.7 7.1 14.1 10M6.3 16.9 9.9 14M17.7 16.9 14.1 14" />
-    </>
-  ),
-  // guardrails
-  shield: (
-    <>
-      <path d="M12 2.5l7.5 3v6c0 4.8-3.2 8-7.5 9.5-4.3-1.5-7.5-4.7-7.5-9.5v-6l7.5-3z" />
-      <path d="M8.8 11.8l2.3 2.3 4.4-4.6" />
-    </>
-  ),
-  // hands — plugs into your tools
-  plug: (
-    <>
-      <path d="M9 2.5v4M15 2.5v4" />
-      <path d="M6.5 6.5h11v3.5a5.5 5.5 0 0 1-11 0V6.5z" />
-      <path d="M12 15.5V21" />
-    </>
-  ),
-  // reasoning
-  bulb: (
-    <>
-      <path d="M12 2.5a6.5 6.5 0 0 1 4.2 11.4c-.9.8-1.2 1.7-1.2 2.6h-6c0-.9-.3-1.8-1.2-2.6A6.5 6.5 0 0 1 12 2.5z" />
-      <path d="M9.5 19.5h5M10.5 22h3" />
-    </>
-  ),
-};
+/* Hugeicons stroke glyphs — Mumbai objects + product verbs. */
+const BOARD_GLYPHS = {
+  train: Train01Icon,
+  dabba: Package01Icon,
+  chai: TeaIcon,
+  mast: InternetAntenna01Icon,
+  stack: Layers01Icon,
+  loop: RepeatIcon,
+  rupee: RupeeIcon,
+  graph: HierarchyIcon,
+  shield: SecurityCheckIcon,
+  plug: Plug01Icon,
+  bulb: BulbIcon,
+} as const satisfies Record<BoardGlyphName, unknown>;
 
 export function BoardGlyph({ name }: { name: BoardGlyphName }) {
   return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <HugeiconsIcon
+      icon={BOARD_GLYPHS[name]}
+      size={17}
+      strokeWidth={1.7}
       aria-hidden
-    >
-      {BOARD_GLYPHS[name]}
-    </svg>
+    />
   );
 }
 
@@ -332,8 +253,8 @@ export function BoardGlyph({ name }: { name: BoardGlyphName }) {
  */
 function RunnerTrain({ night = false }: { night?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
-  const body = night ? "#131d33" : "#1a1b1e";
-  const roof = night ? "#0b1120" : "#0e0f11";
+  const body = night ? "#1d1621" : "#1a171d";
+  const roof = night ? "#0f0b12" : "#0e0c10";
   const stroke = night ? 0.5 : 0.4;
   // coach frames: [x, width]; the cab is drawn separately for its nose
   const coaches: Array<[number, number]> = [
@@ -351,22 +272,27 @@ function RunnerTrain({ night = false }: { night?: boolean }) {
     >
       <defs>
         <linearGradient id={`${uid}-streak`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#f5b942" stopOpacity="0" />
-          <stop offset="1" stopColor="#f5b942" stopOpacity="0.6" />
+          <stop offset="0" stopColor="#e32299" stopOpacity="0" />
+          <stop offset="1" stopColor="#e32299" stopOpacity="0.6" />
         </linearGradient>
         <linearGradient id={`${uid}-beam`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffe9b8" stopOpacity="0.5" />
           <stop offset="1" stopColor="#ffe9b8" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${uid}-wire`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#f5b942" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#f5b942" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#f5b942" stopOpacity="0" />
+          <stop offset="0" stopColor="#e32299" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#e32299" stopOpacity="0.4" />
+          <stop offset="1" stopColor="#e32299" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${uid}-livery`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#f5a623" />
+          <stop offset="0.5" stopColor="#e32299" />
+          <stop offset="1" stopColor="#c01f7d" />
         </linearGradient>
       </defs>
 
       {/* light spilling from the windows onto the track bed */}
-      <ellipse cx="100" cy="18.5" rx="64" ry="3.6" fill="#f5b942" opacity="0.12" />
+      <ellipse cx="100" cy="18.5" rx="64" ry="3.6" fill="#e32299" opacity="0.12" />
 
       {/* speed streaks trailing the last coach */}
       {[8, 11.5, 14.5].map((sy, i) => (
@@ -388,7 +314,7 @@ function RunnerTrain({ night = false }: { night?: boolean }) {
       {/* trailing + middle coaches */}
       {coaches.map(([cx, cw], c) => (
         <g key={cx}>
-          <rect x={cx} y="4" width={cw} height="11.5" rx="2" fill={body} stroke="#f5b942" strokeOpacity={stroke} strokeWidth="0.7" />
+          <rect x={cx} y="4" width={cw} height="11.5" rx="2" fill={body} stroke="#e32299" strokeOpacity={stroke} strokeWidth="0.7" />
           <rect x={cx + 1.5} y="3" width={cw - 3} height="1.6" rx="0.8" fill={roof} />
           {/* windows — two of them run on tired tube lights */}
           {[5, 15, 25, 35].map((wx, i) => (
@@ -399,7 +325,7 @@ function RunnerTrain({ night = false }: { night?: boolean }) {
               width="5.5"
               height="4"
               rx="0.8"
-              fill="#f5b942"
+              fill={(c + i) % 4 === 3 ? "#f5a623" : "#e32299"}
               opacity={0.5 + ((c + i) % 3) * 0.18}
               className={(c + i) % 4 === 1 ? "tube-flicker" : undefined}
               style={
@@ -412,11 +338,12 @@ function RunnerTrain({ night = false }: { night?: boolean }) {
           {/* door slits */}
           <rect x={cx + 12} y="5.5" width="0.9" height="9" fill={roof} opacity="0.8" />
           <rect x={cx + 32} y="5.5" width="0.9" height="9" fill={roof} opacity="0.8" />
-          {/* the Western-line livery stripe */}
-          <rect x={cx} y="12.9" width={cw} height="1.7" fill="#d97b29" opacity="0.9" />
+          {/* the Western-line livery stripe over a dusk-violet pinstripe */}
+          <rect x={cx} y="12.9" width={cw} height="1.7" fill={`url(#${uid}-livery)`} opacity="0.92" />
+          <rect x={cx} y="14.9" width={cw} height="0.55" fill="#8b5cf6" opacity="0.7" />
           {/* bogies */}
-          <circle cx={cx + 9} cy="17" r="2.1" fill="#0b0c0e" stroke="#f5b942" strokeOpacity="0.4" strokeWidth="0.6" />
-          <circle cx={cx + 34} cy="17" r="2.1" fill="#0b0c0e" stroke="#f5b942" strokeOpacity="0.4" strokeWidth="0.6" />
+          <circle cx={cx + 9} cy="17" r="2.1" fill="#0b0c0e" stroke="#e32299" strokeOpacity="0.4" strokeWidth="0.6" />
+          <circle cx={cx + 34} cy="17" r="2.1" fill="#0b0c0e" stroke="#e32299" strokeOpacity="0.4" strokeWidth="0.6" />
         </g>
       ))}
       {/* couplers */}
@@ -424,14 +351,14 @@ function RunnerTrain({ night = false }: { night?: boolean }) {
       <rect x="119" y="9.5" width="3" height="1.2" fill="#3a3d44" />
 
       {/* pantograph on the middle coach, arcing against the wire */}
-      <path d="M92.5 4 L95 1.2 L97.5 4" stroke="#8b98b4" strokeWidth="0.8" fill="none" strokeLinecap="round" />
-      <line x1="92.8" y1="1.2" x2="97.2" y2="1.2" stroke="#8b98b4" strokeWidth="0.9" strokeLinecap="round" />
-      <circle cx="95" cy="1.2" r="2.8" fill="#cfe6ff" opacity="0" className="arc-spark" />
+      <path d="M92.5 4 L95 1.2 L97.5 4" stroke="#a596a9" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+      <line x1="92.8" y1="1.2" x2="97.2" y2="1.2" stroke="#a596a9" strokeWidth="0.9" strokeLinecap="round" />
+      <circle cx="95" cy="1.2" r="2.8" fill="#ffd9ef" opacity="0" className="arc-spark" />
       <circle
         cx="95"
         cy="1.2"
         r="1.2"
-        fill="#f2f8ff"
+        fill="#fff6fb"
         opacity="0"
         className="arc-spark"
         style={{ "--tw-d": "0.06s" } as CSSProperties}
@@ -441,7 +368,7 @@ function RunnerTrain({ night = false }: { night?: boolean }) {
       <path
         d="M122 4 H160 Q169 4 169 9.75 Q169 15.5 160 15.5 H122 Z"
         fill={body}
-        stroke="#f5b942"
+        stroke="#e32299"
         strokeOpacity={stroke}
         strokeWidth="0.7"
       />
@@ -454,22 +381,23 @@ function RunnerTrain({ night = false }: { night?: boolean }) {
           width="5.5"
           height="4"
           rx="0.8"
-          fill="#f5b942"
+          fill="#e32299"
           opacity={0.62 + (i % 3) * 0.14}
         />
       ))}
-      <rect x="122" y="12.9" width="43" height="1.7" fill="#d97b29" opacity="0.9" />
+      <rect x="122" y="12.9" width="43" height="1.7" fill={`url(#${uid}-livery)`} opacity="0.92" />
+      <rect x="122" y="14.9" width="43" height="0.55" fill="#8b5cf6" opacity="0.7" />
       {/* LED destination board over the cab window */}
-      <rect x="152" y="5.4" width="9" height="2.6" rx="0.6" fill="#0a0d14" />
-      <rect x="153" y="6.2" width="7" height="1" rx="0.5" fill="#ffb43a" opacity="0.95" />
-      <circle cx="131" cy="17" r="2.1" fill="#0b0c0e" stroke="#f5b942" strokeOpacity="0.4" strokeWidth="0.6" />
-      <circle cx="156" cy="17" r="2.1" fill="#0b0c0e" stroke="#f5b942" strokeOpacity="0.4" strokeWidth="0.6" />
+      <rect x="152" y="5.4" width="9" height="2.6" rx="0.6" fill="#0c0910" />
+      <rect x="153" y="6.2" width="7" height="1" rx="0.5" fill="#ff4db3" opacity="0.95" />
+      <circle cx="131" cy="17" r="2.1" fill="#0b0c0e" stroke="#e32299" strokeOpacity="0.4" strokeWidth="0.6" />
+      <circle cx="156" cy="17" r="2.1" fill="#0b0c0e" stroke="#e32299" strokeOpacity="0.4" strokeWidth="0.6" />
 
       {/* headlight: glow, core, and the beam thrown up the line */}
       <g className="beam-breathe">
         <path d="M167 7.2 L190 2.5 L190 17 L167 12.3 Z" fill={`url(#${uid}-beam)`} />
-        <circle cx="166.8" cy="9.75" r="3.6" fill="#f5b942" opacity="0.3" />
-        <circle cx="166.8" cy="9.75" r="1.6" fill="#fff6e6" />
+        <circle cx="166.8" cy="9.75" r="3.6" fill="#e32299" opacity="0.3" />
+        <circle cx="166.8" cy="9.75" r="1.6" fill="#fff0f8" />
       </g>
     </svg>
   );

@@ -1,20 +1,58 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { WhatsAppButton, WaitlistButton } from "@/components/ui/Button";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { WaitlistButton, ContactButton } from "@/components/ui/Button";
 import Magnetic from "@/components/fx/Magnetic";
 import { ISTClock } from "@/components/fx/LiveClock";
 import { HERO } from "@/content/home";
 
+// Hero backdrops — swapped by the local time of day so the masthead always
+// matches Mumbai's light. All four live in /assets and are bundled at build time.
+import morningClean from "@/assets/morning-clean.webp";
+import eveningClean from "@/assets/evening-clean.webp";
+import nightClean from "@/assets/night-clean.webp";
+import sunriseClean from "@/assets/sunrise-clean.webp";
+
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+type DayPhase = "sunrise" | "morning" | "evening" | "night";
+
+/** Backdrop for each phase, with an alt-text fragment describing the light. */
+const HERO_BG: Record<DayPhase, { src: string; when: string }> = {
+  sunrise: { src: sunriseClean.src, when: "before dawn" },
+  morning: { src: morningClean.src, when: "in the morning" },
+  evening: { src: eveningClean.src, when: "at dusk" },
+  night: { src: nightClean.src, when: "at night" },
+};
+
 /**
- * Section A — the hero. A full-bleed photographic night view of Marine Drive
- * (the Queen's Necklace), with the masthead set like a fashion cover: a
- * hairline-flanked kicker and a high-contrast Bodoni headline. The image
- * parallaxes slower than the page and the copy lifts away on scroll; no
- * looping animation.
+ * Pick the backdrop from the local hour (0–23):
+ *   00:00–05:59  after midnight, before sunrise → sunrise
+ *   06:00–11:59  morning                        → morning
+ *   12:00–17:59  afternoon into evening         → evening
+ *   18:00–23:59  night                          → night
+ */
+function phaseForHour(hour: number): DayPhase {
+  if (hour < 6) return "sunrise";
+  if (hour < 12) return "morning";
+  if (hour < 18) return "evening";
+  return "night";
+}
+
+/**
+ * Section A — the hero. A full-bleed photographic view of Marine Drive
+ * (the Queen's Necklace) whose backdrop follows the viewer's local time of
+ * day — sunrise before dawn, then morning, dusk, and night — crossfading
+ * between them. The masthead is set like a fashion cover: a hairline-flanked
+ * kicker and a high-contrast Bodoni headline. The image parallaxes slower
+ * than the page and the copy lifts away on scroll.
  */
 export default function HomeHero() {
   const ref = useRef<HTMLElement>(null);
@@ -28,25 +66,42 @@ export default function HomeHero() {
   const copyY = useTransform(scrollYProgress, [0, 1], ["0%", reduced ? "0%" : "-40%"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
+  // Time-of-day backdrop. Starts null so the server and first client render
+  // agree (no hydration mismatch), then resolves to the viewer's local time on
+  // mount and re-checks every minute so it flips across boundaries if left open.
+  const [phase, setPhase] = useState<DayPhase | null>(null);
+  useEffect(() => {
+    const sync = () => setPhase(phaseForHour(new Date().getHours()));
+    sync();
+    const id = setInterval(sync, 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const bg = phase ? HERO_BG[phase] : null;
+
   return (
     <section
       ref={ref}
       className="relative h-[100svh] min-h-[640px] overflow-hidden bg-night"
     >
-      {/* photographic night backdrop */}
+      {/* photographic backdrop — crossfades as the local time of day changes */}
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/nightsky.jpg"
-          alt="Marine Drive, Mumbai, at night — the Queen's Necklace curving around the bay"
-          className="img-warm h-full w-full object-cover"
-          style={{ objectPosition: "center 40%" }}
-          fetchPriority="high"
-        />
+        <AnimatePresence>
+          {bg && (
+            <motion.img
+              key={bg.src}
+              src={bg.src}
+              alt={`Marine Drive, Mumbai — the Queen's Necklace ${bg.when}`}
+              className="img-warm absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: "center 40%" }}
+              fetchPriority="high"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 1.1, ease: "easeInOut" }}
+            />
+          )}
+        </AnimatePresence>
       </motion.div>
-
-      {/* film grain over the photograph */}
-      <div className="grain-night pointer-events-none absolute inset-0" />
 
       {/* legibility scrims: soft pool behind the type, plus top/bottom fades */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_44%,rgba(4,6,14,0.5),transparent_74%)]" />
@@ -75,10 +130,12 @@ export default function HomeHero() {
           initial={{ opacity: 0, y: 18, filter: "blur(12px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}
-          className="display-fashion mx-auto mt-7 max-w-[14ch] text-balance text-[clamp(2.7rem,6.2vw,5.3rem)] !text-white [text-shadow:0_2px_44px_rgba(4,6,14,0.7)]"
+          className="display-fashion mx-auto mt-7 max-w-[22ch] text-balance text-[clamp(2.5rem,5.6vw,4.8rem)] !text-white [text-shadow:0_2px_44px_rgba(4,6,14,0.7)]"
         >
-          {HERO.h1.replace(/\s*Mumbai\s*$/, "")}{" "}
-          <span className="italic text-sunset-grad-night">Mumbai</span>
+          {HERO.h1}{" "}
+          <span className="italic !text-[#ff4db3] [text-shadow:0_1px_2px_rgba(4,6,14,0.55),0_2px_14px_rgba(4,6,14,0.65),0_2px_44px_rgba(4,6,14,0.7)]">
+            {HERO.h1Accent}
+          </span>
         </motion.h1>
 
         <motion.p
@@ -97,7 +154,7 @@ export default function HomeHero() {
           className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <Magnetic>
-            <WhatsAppButton source="hero" variant="cream" size="lg" />
+            <ContactButton source="hero" variant="cream" size="lg" />
           </Magnetic>
           <Magnetic>
             <WaitlistButton source="hero" variant="glass" size="lg" />

@@ -3,48 +3,55 @@
 import { useId, useState } from "react";
 import clsx from "clsx";
 import { useReducedMotion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Tick02Icon, PlusSignIcon } from "@hugeicons/core-free-icons";
 import { BoardGlyph, Sticker, type BoardGlyphName } from "@/components/ui/atoms";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsAppButton } from "@/components/ui/Button";
+import { WaitlistButton, ContactButton } from "@/components/ui/Button";
 import { PACKS } from "@/content/industries";
 
 /* each pack gets a station-board glyph — same set as the section heads */
-const PACK_GLYPHS: BoardGlyphName[] = ["chai", "rupee", "shield", "bulb"];
+const PACK_GLYPHS: BoardGlyphName[] = [
+  "chai", // Restaurants & Cafés
+  "rupee", // Retail & Fashion
+  "shield", // Clinics & Wellness
+  "bulb", // Coaching & Education
+  "loop", // Salons & Studios — the rebooking loop
+  "stack", // Real Estate & Brokerages — floors
+  "dabba", // Hotels & Resorts — room service
+  "train", // Auto Dealers & Service
+  "plug", // D2C & E-commerce — the integrations
+  "graph", // Manufacturing & Distribution — the supply chain
+];
+
+/** Zero-padded row numeral — "01" … "10". */
+const nn = (i: number) => String(i + 1).padStart(2, "0");
 
 function Bullet() {
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
+    <HugeiconsIcon
+      icon={Tick02Icon}
+      size={14}
+      strokeWidth={2}
       className="mt-[0.3em] shrink-0 text-accent"
       aria-hidden
-    >
-      <path
-        d="M3 8.5 6.5 12 13 4.5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    />
   );
 }
 
-/** Plus glyph — two 1.5px bars; rotates 45° into a × when the row is open. */
+/** Plus glyph — rotates 45° into a × when the row is open. */
 function PlusGlyph({ open }: { open: boolean }) {
   return (
-    <span
+    <HugeiconsIcon
+      icon={PlusSignIcon}
+      size={20}
+      strokeWidth={1.5}
       aria-hidden
       className={clsx(
-        "relative block size-5 shrink-0 text-muted transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] motion-reduce:transition-none",
+        "shrink-0 text-muted transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] motion-reduce:transition-none",
         open && "rotate-45 text-saffron"
       )}
-    >
-      <span className="absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 bg-current" />
-      <span className="absolute left-1/2 top-0 h-full w-[1.5px] -translate-x-1/2 bg-current" />
-    </span>
+    />
   );
 }
 
@@ -95,7 +102,7 @@ export default function PacksIndex() {
                         open && "opacity-0"
                       )}
                     >
-                      0{i + 1}
+                      {nn(i)}
                     </span>
                     <span
                       className={clsx(
@@ -103,7 +110,7 @@ export default function PacksIndex() {
                         open ? "opacity-100" : "opacity-0"
                       )}
                     >
-                      0{i + 1}
+                      {nn(i)}
                     </span>
                   </span>
 
@@ -113,7 +120,7 @@ export default function PacksIndex() {
                       className={clsx(
                         "hidden size-11 shrink-0 place-items-center rounded-xl border transition-colors duration-500 md:grid",
                         open
-                          ? "border-saffron/60 bg-saffron-soft text-[#8a4c14]"
+                          ? "border-saffron/60 bg-saffron-soft text-[#8a4c14] dark:text-marigold"
                           : "border-line bg-card text-muted"
                       )}
                     >
@@ -147,7 +154,7 @@ export default function PacksIndex() {
                       )}
                       aria-hidden
                     >
-                      PF 0{i + 1} · Now boarding
+                      PF {nn(i)} · Now boarding
                     </span>
                     <PlusGlyph open={open} />
                   </span>
@@ -178,6 +185,15 @@ export default function PacksIndex() {
                           </li>
                         ))}
                       </ul>
+                      {/* the range of businesses this pack serves */}
+                      {pack.examples && (
+                        <p className="mt-5 text-sm leading-relaxed text-muted">
+                          <span className="mr-2 font-mono text-[0.62rem] uppercase tracking-wider text-faint">
+                            Who it fits
+                          </span>
+                          {pack.examples}
+                        </p>
+                      )}
                       {pack.chips.length > 0 && (
                         <div className="mt-6 flex flex-wrap items-center gap-2">
                           <span className="mr-1 font-mono text-[0.62rem] uppercase tracking-wider text-faint">
@@ -194,12 +210,12 @@ export default function PacksIndex() {
                     <div className="flex flex-col items-start gap-5 md:items-end">
                       {pack.mockLine && (
                         <div data-cursor-label="From your phone">
-                          <span className="wa-scope block max-w-xs rounded-xl rounded-tr-sm bg-[var(--color-wa-out)] p-4 text-sm text-[#111b21] shadow-sm">
+                          <span className="wa-scope block max-w-xs rounded-xl rounded-tr-sm bg-[var(--color-wa-out)] p-4 text-sm text-[#111b21] shadow-sm dark:text-[#e9edef]">
                             {pack.mockLine}
                           </span>
                         </div>
                       )}
-                      <WhatsAppButton
+                      <WaitlistButton
                         source={`industries-${pack.name.toLowerCase().replace(/[^a-z]+/g, "-")}`}
                       />
                     </div>
@@ -221,7 +237,7 @@ export default function PacksIndex() {
               {custom.body}
             </p>
           </div>
-          <WhatsAppButton source="industries-custom" className="shrink-0" />
+          <ContactButton source="industries-custom" className="shrink-0" />
         </div>
       )}
     </Reveal>

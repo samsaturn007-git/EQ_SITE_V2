@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { StationHead, Container, Sticker } from "@/components/ui/atoms";
 import { Reveal } from "@/components/ui/Reveal";
-import { cityStatus, istHour } from "@/components/fx/LiveClock";
 import { CityClock24 } from "@/components/fx/CityClock24";
 import { MUMBAI } from "@/content/home";
 
@@ -35,25 +34,6 @@ function Word({
     >
       {word}{" "}
     </motion.span>
-  );
-}
-
-/**
- * Day-part status line. Computed only after mount (same guard as
- * ISTClock) so server and client can't disagree across a boundary hour.
- */
-function CityStatus({ className }: { className?: string }) {
-  const [status, setStatus] = useState<string | null>(null);
-  useEffect(() => {
-    const tick = () => setStatus(cityStatus(istHour()));
-    tick();
-    const id = setInterval(tick, 60_000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <span className={className} suppressHydrationWarning>
-      {status ?? "—"}
-    </span>
   );
 }
 
@@ -207,15 +187,6 @@ export default function MumbaiStory() {
           </button>
         )}
       </div>
-      <Container>
-        <p className="fig-caption mt-5 text-center">
-          {MUMBAI.tickerCaption}
-          <span aria-hidden className="mx-2 text-faint">
-            ·
-          </span>
-          <CityStatus className="whitespace-nowrap text-faint" />
-        </p>
-      </Container>
     </section>
   );
 }

@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+// With `output: "export"` the card is rendered once at build time and
+// shipped as a static PNG; force-static is required for the export build.
+export const dynamic = "force-static";
 export const alt = "Equator — The AI back-office company of Mumbai";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -22,7 +24,7 @@ export default async function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "#090E1C",
+          backgroundColor: "#0B0A0D",
           color: "#F2F0E9",
           fontFamily: "Georgia, serif",
           position: "relative",
@@ -35,7 +37,7 @@ export default async function OgImage() {
             left: 0,
             right: 0,
             height: 6,
-            background: "linear-gradient(90deg,#E32299,#F5B942)",
+            background: "linear-gradient(90deg,#F5A623,#E32299 55%,#8B5CF6)",
           }}
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,10 +55,10 @@ export default async function OgImage() {
           <div>The AI Back-Office Company</div>
           <div style={{ display: "flex" }}>
             <span>of&nbsp;</span>
-            <span style={{ fontStyle: "italic", color: "#F5B942" }}>Mumbai</span>
+            <span style={{ fontStyle: "italic", color: "#e32299" }}>Mumbai</span>
           </div>
         </div>
-        <div style={{ marginTop: 34, fontSize: 24, color: "#8B98B4" }}>
+        <div style={{ marginTop: 34, fontSize: 24, color: "#A596A9" }}>
           Marketing, sales, support and ops — run by AI agents you command from
           WhatsApp
         </div>

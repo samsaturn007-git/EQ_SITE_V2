@@ -17,6 +17,8 @@ export default function NotFound() {
     <section className="grain-night relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-night px-5 py-32 text-night-ink">
       <div className="bg-dots-night pointer-events-none absolute inset-0 opacity-30" />
       <div className="orb left-1/2 top-10 h-64 w-[30rem] -translate-x-1/2 opacity-50" />
+      <div className="orb orb-violet -right-24 top-1/3 h-72 w-96 opacity-60" />
+      <div className="orb orb-ember -left-24 bottom-1/4 h-64 w-80 opacity-50" />
 
       <div className="relative w-full max-w-lg">
         {/* the departure board */}

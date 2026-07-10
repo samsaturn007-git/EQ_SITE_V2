@@ -1,4 +1,6 @@
-/** Pricing page copy — PRD §6.4, implemented verbatim. Launch pricing. */
+/** Pricing page copy — PRD §6.4, implemented verbatim. Launch pricing.
+ * Tiers are named for lines on the map — Tropic, Vertex, Meridian —
+ * because the company is named for one. */
 
 export const PRICING_HERO = {
   h1: "Start simple. Pay for what your agents actually do.",
@@ -7,6 +9,10 @@ export const PRICING_HERO = {
 
 export type Tier = {
   name: string;
+  /** Mono ticket code printed on the card header — a line on the map. */
+  code: string;
+  /** Short mono line for the ticket stub. */
+  tagline: string;
   price: string;
   priceNote?: string;
   audience: string;
@@ -22,7 +28,9 @@ export type Tier = {
 
 export const TIERS: Tier[] = [
   {
-    name: "Starter",
+    name: "Tropic",
+    code: "TRO · 23.43°N",
+    tagline: "The first latitude",
     price: "₹5,000/mo",
     priceNote: "+ usage",
     audience: "Single-outlet businesses",
@@ -36,43 +44,50 @@ export const TIERS: Tier[] = [
     includedUsage: 1000,
   },
   {
-    name: "Growth",
-    price: "₹15,000/mo",
+    name: "Vertex",
+    code: "VER · ZENITH",
+    tagline: "The sun overhead",
+    price: "₹20,000/mo",
     priceNote: "+ usage",
     audience: "Established SMEs & multi-outlet",
     includes: [
       "All six agents",
       "CRM/ERP connectors (Zoho, Tally)",
       "Dashboard & reports",
-      "₹3,000 usage included",
+      "₹4,000 usage included",
     ],
     highlight: true,
     badge: "Most popular",
-    fee: 15000,
-    includedUsage: 3000,
+    fee: 20000,
+    includedUsage: 4000,
   },
   {
-    name: "Scale",
+    name: "Meridian",
+    code: "MER · 82.5°E",
+    tagline: "Where IST is set",
     price: "₹40,000/mo",
     priceNote: "+ usage",
     audience: "Larger SMEs & mid-market",
     includes: [
       "Multi-user with roles",
       "Optimization agent",
-      "Priority support",
-      "Custom pack tuning",
+      "Priority support & pack tuning",
+      "₹6,000 usage included",
     ],
     fee: 40000,
     includedUsage: 6000,
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    audience: "Large organisations",
+    name: "Custom",
+    code: "CUS · YOUR MAP",
+    tagline: "A line of your own",
+    price: "On request",
+    audience: "Large organisations & franchises",
     includes: [
       "Single-tenant deployment",
       "SSO & audit trails",
       "Dedicated onboarding",
+      "Volume usage pricing",
     ],
     ctaLabel: "Talk to us",
     fee: null,
@@ -98,6 +113,7 @@ export const PRICING_TICKER = {
     "No lock-in",
     "Cancel monthly",
     "From ₹5,000/mo",
+    "Tropic · Vertex · Meridian",
     "Line-by-line billing",
     "Usage allowance in every plan",
     "Pay for what your agents actually do",

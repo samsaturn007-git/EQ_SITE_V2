@@ -6,18 +6,16 @@ import {
   Jersey_25,
   Bodoni_Moda,
 } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import MotionSafety from "@/components/MotionSafety";
 import CustomCursor from "@/components/fx/CustomCursor";
-import ScrollProgress from "@/components/fx/ScrollProgress";
 import TabWink from "@/components/fx/TabWink";
 import TrainEasterEgg from "@/components/fx/TrainEasterEgg";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { WaitlistProvider } from "@/components/waitlist/WaitlistProvider";
-import { SITE } from "@/content/site";
+import { SITE, SOCIALS } from "@/content/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -91,8 +89,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090E1C",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0A0D" },
+  ],
+  colorScheme: "light dark",
 };
 
 const ORG_JSONLD = {
@@ -102,6 +103,7 @@ const ORG_JSONLD = {
   url: SITE.url,
   description: SITE.description,
   email: SITE.contactEmail,
+  sameAs: SOCIALS.map((s) => s.href),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Mumbai",
@@ -133,13 +135,23 @@ export default function RootLayout({
               "(function(){try{var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r||document.visibilityState==='hidden'||!document.hasFocus()){document.documentElement.classList.add('reveal-fallback');}}catch(e){}})();",
           }}
         />
+        {/*
+          Theme bootstrap — must run before first paint so a returning
+          dark-mode reader never sees a white flash. Stored choice wins;
+          otherwise follow the OS. The ThemeToggle keeps it in sync.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('eq-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }}
         />
         <MotionSafety />
         <CustomCursor />
-        <ScrollProgress />
         <TabWink />
         <TrainEasterEgg />
         <WaitlistProvider>
@@ -149,7 +161,6 @@ export default function RootLayout({
             <Footer />
           </SmoothScroll>
         </WaitlistProvider>
-        <Analytics />
       </body>
     </html>
   );

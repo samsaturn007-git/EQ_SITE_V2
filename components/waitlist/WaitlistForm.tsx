@@ -3,9 +3,16 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import clsx from "clsx";
 import { motion, useReducedMotion } from "framer-motion";
-import { track } from "@vercel/analytics";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  CheckmarkCircle02Icon,
+  Mail01Icon,
+  Tick02Icon,
+} from "@hugeicons/core-free-icons";
+import { track } from "@/lib/track";
+import { submitWaitlist } from "@/lib/waitlist";
 import { WAITLIST } from "@/content/waitlist";
-import { WhatsAppButton } from "@/components/ui/Button";
+import { SITE } from "@/content/site";
 
 type FormState = "idle" | "submitting" | "done" | "error";
 
@@ -48,31 +55,13 @@ function TicketHeader({ right }: { right: string }) {
 
 function SuccessCheck() {
   return (
-    <svg
-      width="64"
-      height="64"
-      viewBox="0 0 64 64"
-      fill="none"
+    <HugeiconsIcon
+      icon={CheckmarkCircle02Icon}
+      size={64}
+      strokeWidth={1.2}
       aria-hidden
-      className="mx-auto"
-    >
-      <circle
-        cx="32"
-        cy="32"
-        r="24"
-        stroke="var(--color-accent)"
-        strokeWidth="1.5"
-        className="draw-circle"
-      />
-      <path
-        d="M22 32.5l7 7L43 25.5"
-        stroke="var(--color-accent)"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="draw-check"
-      />
-    </svg>
+      className="mx-auto text-accent"
+    />
   );
 }
 
@@ -96,14 +85,9 @@ export function WaitlistForm({ className }: { className?: string }) {
     setState("submitting");
     setError(null);
     try {
-      const res = await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      // A crashed route can return non-JSON — don't surface a SyntaxError.
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error ?? "Something went wrong.");
+      // Static export — no API routes; the browser writes to Supabase
+      // directly (insert-only publishable key, see lib/waitlist.ts).
+      await submitWaitlist(data);
       track("waitlist_submitted");
       setState("done");
     } catch (err) {
@@ -125,6 +109,7 @@ export function WaitlistForm({ className }: { className?: string }) {
           className,
         )}
       >
+        <span aria-hidden className="bg-sunset absolute inset-x-0 top-0 h-[3px]" />
         <TicketEdge />
         <TicketHeader right={WAITLIST.ticket.confirmed} />
         <motion.span
@@ -167,7 +152,14 @@ export function WaitlistForm({ className }: { className?: string }) {
         <div className="mt-8 border-t border-line pt-6">
           <p className="fig-caption mb-4">{WAITLIST.success.talk}</p>
           <div className="flex justify-center">
-            <WhatsAppButton source="waitlist-success" />
+            <a
+              href={`mailto:${SITE.contactEmail}`}
+              onClick={() => track("cta_email", { source: "waitlist-success" })}
+              className="btn btn-ghost text-sm"
+            >
+              <HugeiconsIcon icon={Mail01Icon} size={15} strokeWidth={1.8} aria-hidden />
+              {WAITLIST.success.email}
+            </a>
           </div>
         </div>
       </motion.div>
@@ -184,8 +176,53 @@ export function WaitlistForm({ className }: { className?: string }) {
         className,
       )}
     >
+      {/* sunset foil strip — this pass is first class */}
+      <span aria-hidden className="bg-sunset absolute inset-x-0 top-0 h-[3px]" />
       <TicketEdge />
       <TicketHeader right={WAITLIST.ticket.admit} />
+
+      {/* the seat row — special access, one of 95 */}
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <p className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-saffron">
+            Special access
+          </p>
+          <p className="display mt-1.5 text-[1.7rem] leading-none text-ink">
+            First <span className="text-accent">95</span> only
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-faint">
+            {WAITLIST.ticket.seatLabel}
+          </p>
+          <p className="display mt-1 text-[1.35rem] leading-none tabular-nums text-ink">
+            № <span className="text-faint">—</span>{" "}
+            <span className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
+              {WAITLIST.ticket.seatOf}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      {/* what the seat buys — small print, up front */}
+      <ul className="mb-6 flex flex-wrap gap-2 border-b border-dashed border-line-strong pb-6">
+        {WAITLIST.ticket.perks.map((perk) => (
+          <li
+            key={perk}
+            className="flex items-center gap-1.5 rounded-full border border-line bg-paper-2 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted"
+          >
+            <HugeiconsIcon
+              icon={Tick02Icon}
+              size={11}
+              strokeWidth={2.2}
+              className="shrink-0 text-accent"
+              aria-hidden
+            />
+            {perk}
+          </li>
+        ))}
+      </ul>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-ink-soft">

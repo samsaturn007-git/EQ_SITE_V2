@@ -42,8 +42,8 @@ const QUEUE = [
 ];
 
 const STATUS_TONE = {
-  saffron: "bg-saffron-soft text-[#8a4c14]",
-  success: "bg-[#e2efe6] text-success",
+  saffron: "bg-saffron-soft text-[#8a4c14] dark:text-marigold",
+  success: "bg-[#e2efe6] dark:bg-[#142a1d] text-success",
   accent: "bg-accent-soft text-accent-deep",
 };
 

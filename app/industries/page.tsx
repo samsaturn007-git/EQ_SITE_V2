@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Industry packs for restaurants, retail, clinics and coaching institutes — Equator's shared engine, tuned to your channels, KPIs and customers.",
+    "Industry packs for restaurants, retail, clinics, coaching, salons, real estate, hotels, auto, D2C and manufacturing — Equator's shared engine, tuned to your channels, KPIs and customers.",
 };
 
 export default function IndustriesPage() {

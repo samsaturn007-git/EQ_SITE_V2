@@ -19,11 +19,14 @@ export default function LiquidGlass({
   children,
   className,
   night = false,
+  streak = true,
   streakDelay = 0,
 }: {
   children: ReactNode;
   className?: string;
   night?: boolean;
+  /** Set false to drop the travelling sheen (busy instrument panels). */
+  streak?: boolean;
   /** Stagger the sheen when several panes share a viewport (seconds). */
   streakDelay?: number;
 }) {
@@ -51,11 +54,13 @@ export default function LiquidGlass({
       )}
     >
       {/* travelling sheen + pointer specular ride under the content */}
-      <span
-        aria-hidden
-        className="glass-streak"
-        style={streakDelay ? ({ "--tw-d": `${streakDelay}s` } as React.CSSProperties) : undefined}
-      />
+      {streak && (
+        <span
+          aria-hidden
+          className="glass-streak"
+          style={streakDelay ? ({ "--tw-d": `${streakDelay}s` } as React.CSSProperties) : undefined}
+        />
+      )}
       <span aria-hidden className={clsx("glass-spec", night && "glass-spec-warm")} />
       {children}
     </div>

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { PlusSignIcon } from "@hugeicons/core-free-icons";
 import { Container, Heading } from "@/components/ui/atoms";
 import { Reveal } from "@/components/ui/Reveal";
 import { FAQ } from "@/content/pricing";
@@ -38,18 +40,15 @@ export default function FAQAccordion() {
                       </span>
                     </span>
                     <span className="display text-[1.15rem] leading-snug text-ink">{item.q}</span>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
+                    <HugeiconsIcon
+                      icon={PlusSignIcon}
+                      size={16}
+                      strokeWidth={1.5}
                       className={`shrink-0 self-center transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] ${
                         open ? "rotate-45 text-saffron" : "text-muted"
                       }`}
                       aria-hidden
-                    >
-                      <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    </svg>
+                    />
                   </button>
                   <AnimatePresence initial={false}>
                     {open && (

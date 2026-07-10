@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion, Variants } from "framer-motion";
-import { ISTClock, istHour, cityStatus } from "@/components/fx/LiveClock";
+import { ISTClock } from "@/components/fx/LiveClock";
+import { FOOTER } from "@/content/site";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const LETTERS = ["E", "Q", "U", "A", "T", "O", "R"] as const;
@@ -18,10 +18,22 @@ const LETTER_CLASS = [
   "display text-outline-night inline-block text-[clamp(5rem,17vw,15rem)] leading-none",
   "[transition-property:-webkit-text-stroke-color,translate,color]",
   "duration-[1200ms] hover:duration-300 ease-[var(--ease-out-expo)]",
-  "[-webkit-text-stroke-color:rgba(139,152,180,0.25)]",
-  "hover:[-webkit-text-stroke-color:rgba(245,185,66,0.9)]",
+  "[-webkit-text-stroke-color:rgba(165,150,169,0.28)]",
+  "hover:[-webkit-text-stroke-color:rgba(227,34,153,0.9)]",
   "hover:-translate-y-[0.05em]",
 ].join(" ");
+
+/* The Q is the brand's signature letter — it stays inked pink at rest.
+   Inline style (see render) carries the stroke color: .text-outline-night's
+   shorthand would out-cascade a same-specificity utility class. */
+const Q_CLASS = [
+  "display text-outline-night inline-block text-[clamp(5rem,17vw,15rem)] leading-none",
+  "[transition-property:translate]",
+  "duration-[1200ms] hover:duration-300 ease-[var(--ease-out-expo)]",
+  "hover:-translate-y-[0.05em]",
+].join(" ");
+
+const Q_STYLE = { WebkitTextStrokeColor: "rgba(227,34,153,0.9)" } as const;
 
 /**
  * FooterWordmark — the site's closing signature. Giant outline EQUATOR
@@ -57,7 +69,12 @@ export function FooterWordmark() {
         viewport={{ once: true, amount: 0.3 }}
       >
         {LETTERS.map((l, i) => (
-          <motion.span key={i} variants={letter} className={LETTER_CLASS}>
+          <motion.span
+            key={i}
+            variants={letter}
+            className={l === "Q" ? Q_CLASS : LETTER_CLASS}
+            style={l === "Q" ? Q_STYLE : undefined}
+          >
             {l}
           </motion.span>
         ))}
@@ -67,24 +84,14 @@ export function FooterWordmark() {
 }
 
 /**
- * FooterStatus — the clock + day-part cells of the footer status bar.
- * Client-only because both depend on wall-clock time; the day-part line
- * mounts as a stable placeholder and refreshes every minute.
+ * FooterStatus — the clock + origin cells of the footer status bar.
+ * Client-only because the clock depends on wall-clock time.
  */
 export function FooterStatus() {
-  const [status, setStatus] = useState<string | null>(null);
-
-  useEffect(() => {
-    const update = () => setStatus(cityStatus(istHour()));
-    update();
-    const id = setInterval(update, 60_000);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <>
       <ISTClock prefix="IST " className="text-gold" />
-      <span suppressHydrationWarning>{status ?? "The city is —"}</span>
+      <span>{FOOTER.madeIn}</span>
     </>
   );
 }

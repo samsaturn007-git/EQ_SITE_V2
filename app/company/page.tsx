@@ -1,16 +1,35 @@
 import type { Metadata } from "next";
 import clsx from "clsx";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Compass01Icon,
+  Settings01Icon,
+  Megaphone01Icon,
+  PaintBrush01Icon,
+  QuillWrite01Icon,
+  Linkedin01Icon,
+} from "@hugeicons/core-free-icons";
+import type { TeamGlyph } from "@/content/team";
 import CTABand from "@/components/CTABand";
 import PageHero from "@/components/PageHero";
 import { Container, Section, Eyebrow, FigCaption } from "@/components/ui/atoms";
 import { Reveal } from "@/components/ui/Reveal";
 import { COMPANY } from "@/content/company";
-import { SITE } from "@/content/site";
+import { SITE, SOCIALS } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Company",
   description:
     "Equator exists so the machinery of growth reaches India's sixty million small businesses. Augmentation first, autonomy earned. Built in Mumbai.",
+};
+
+/* each officer's pass wears the glyph of their charge */
+const ROLE_GLYPHS: Record<TeamGlyph, typeof Compass01Icon> = {
+  compass: Compass01Icon, // Chief Executive — sets the heading
+  cog: Settings01Icon, // Chief Operating — keeps the machinery turning
+  megaphone: Megaphone01Icon, // Chief Marketing
+  brush: PaintBrush01Icon, // Chief Creative
+  quill: QuillWrite01Icon, // Chief Content
 };
 
 export default function CompanyPage() {
@@ -150,28 +169,46 @@ export default function CompanyPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {COMPANY.team.map((m, i) => (
               <Reveal key={`${m.name}-${i}`} delay={i * 0.08}>
-                {/* founder pass — same hardware as the agents' staff passes */}
-                <div className="card card-brutal card-sheen relative overflow-hidden">
+                {/* staff pass — same hardware as the agents'. The whole
+                    card is the member's LinkedIn link. */}
+                <a
+                  href={m.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${m.name} on LinkedIn`}
+                  className="group card card-brutal card-sheen relative block overflow-hidden"
+                >
                   <span aria-hidden className="bg-sunset absolute inset-x-0 top-0 h-[3px] opacity-80" />
                   <div className="flex items-center justify-between border-b border-dashed border-line px-5 pb-2.5 pt-4">
                     <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-faint">
-                      Equator · Founding team
+                      Equator · Leadership
                     </span>
                     <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-accent">
                       EQ-0{i + 1}
                     </span>
                   </div>
                   <div className="flex items-center gap-4 p-5">
-                    <div className="display grid size-12 shrink-0 place-items-center rounded-lg bg-night text-xl text-gold">
-                      {m.name.charAt(0)}
+                    <div className="grid size-12 shrink-0 place-items-center rounded-lg bg-night text-gold">
+                      <HugeiconsIcon
+                        icon={ROLE_GLYPHS[m.glyph]}
+                        size={22}
+                        strokeWidth={1.6}
+                        aria-hidden
+                      />
                     </div>
                     <div className="min-w-0">
                       <p className="font-medium text-ink">{m.name}</p>
                       <p className="text-sm text-muted">{m.role}</p>
                     </div>
-                    <span aria-hidden className="barcode ml-auto h-6 w-16 shrink-0 text-line-strong" />
+                    <HugeiconsIcon
+                      icon={Linkedin01Icon}
+                      size={18}
+                      strokeWidth={1.6}
+                      aria-hidden
+                      className="ml-auto shrink-0 text-faint transition-colors duration-300 group-hover:text-accent"
+                    />
                   </div>
-                </div>
+                </a>
               </Reveal>
             ))}
           </div>
@@ -185,6 +222,31 @@ export default function CompanyPage() {
                 {SITE.careersEmail}
               </a>
             </p>
+          </Reveal>
+          {/* every way to reach us, in one row — same sources as the footer */}
+          <Reveal delay={0.26}>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+              <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint">
+                Find us
+              </span>
+              <a
+                href={`mailto:${SITE.contactEmail}`}
+                className="font-medium text-accent-deep underline-offset-4 hover:underline"
+              >
+                {SITE.contactEmail}
+              </a>
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted transition-colors hover:text-ink"
+                >
+                  <span className="link-draw">{s.label}</span>
+                </a>
+              ))}
+            </div>
           </Reveal>
         </Container>
       </Section>

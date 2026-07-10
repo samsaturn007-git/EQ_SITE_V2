@@ -13,7 +13,7 @@ import { useEffect } from "react";
 const NIGHT_ICON =
   "data:image/svg+xml," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#090e1c"/><circle cx="16" cy="16" r="5" fill="#f5b942"/></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b0a0d"/><circle cx="16" cy="16" r="5" fill="#e32299"/></svg>`
   );
 
 export default function TabWink() {

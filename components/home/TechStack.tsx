@@ -11,7 +11,7 @@ import { TECH_STACK } from "@/content/home";
  * connectors. Pure SVG + SMIL pulses — no JS.
  */
 
-const LINE_IN = "#d97b29"; // saffron — data in
+const LINE_IN = "#c01f7d"; // saffron — data in
 const LINE_OUT = "#2f7d4f"; // success green — work out
 
 const ROWS = [64, 118, 172, 226, 280, 334];
@@ -39,12 +39,12 @@ function Station({
 }) {
   return (
     <g>
-      <circle cx={x} cy={y} r={5.5} fill="#ffffff" stroke={line} strokeWidth={2.4} />
+      <circle cx={x} cy={y} r={5.5} className="fill-card" stroke={line} strokeWidth={2.4} />
       <text
         x={anchor === "end" ? x - 18 : x + 18}
         y={y + 4}
         textAnchor={anchor}
-        fill="#2b2e33"
+        className="fill-ink-soft"
         fontSize="12.5"
         fontWeight={500}
         style={{ fontFamily: "var(--font-sans)", letterSpacing: "-0.1px" }}
@@ -69,10 +69,10 @@ function JunctionMap() {
       </defs>
 
       {/* terminus boards */}
-      <text x={IN_X} y={26} textAnchor="middle" fill="#979da6" fontSize="9.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.18em" }}>
+      <text x={IN_X} y={26} textAnchor="middle" className="fill-faint" fontSize="9.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.18em" }}>
         {j.inTerminus.toUpperCase()}
       </text>
-      <text x={OUT_X} y={26} textAnchor="middle" fill="#979da6" fontSize="9.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.18em" }}>
+      <text x={OUT_X} y={26} textAnchor="middle" className="fill-faint" fontSize="9.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.18em" }}>
         {j.outTerminus.toUpperCase()}
       </text>
 
@@ -80,10 +80,10 @@ function JunctionMap() {
       <path id="jn-in" d={IN_PATH} fill="none" stroke={LINE_IN} strokeWidth={4.5} strokeLinecap="round" opacity={0.85} />
       <path id="jn-out" d={OUT_PATH} fill="none" stroke={LINE_OUT} strokeWidth={4.5} strokeLinecap="round" opacity={0.85} />
 
-      {/* custom-connector spur off the interchange */}
-      <path d={`M ${HUB.x} ${HUB.y - HUB.h / 2} V 120`} fill="none" stroke="#979da6" strokeWidth={2} strokeDasharray="3 7" strokeLinecap="round" />
-      <circle cx={HUB.x} cy={114} r={5} fill="#ffffff" stroke="#979da6" strokeWidth={2} />
-      <text x={HUB.x} y={98} textAnchor="middle" fill="#5d636b" fontSize="8.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
+      {/* custom-connector spur off the interchange — its own violet line */}
+      <path d={`M ${HUB.x} ${HUB.y - HUB.h / 2} V 120`} fill="none" stroke="#8b5cf6" strokeWidth={2} strokeDasharray="3 7" strokeLinecap="round" opacity={0.75} />
+      <circle cx={HUB.x} cy={114} r={5} className="fill-card" stroke="#8b5cf6" strokeWidth={2} />
+      <text x={HUB.x} y={98} textAnchor="middle" fill="#6d3ee0" fontSize="8.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
         {j.spur.toUpperCase()}
       </text>
 
@@ -109,7 +109,7 @@ function JunctionMap() {
         height={HUB.h + 20}
         rx={50}
         fill="none"
-        stroke="rgba(245,185,66,0.16)"
+        stroke="rgba(227,34,153,0.16)"
       />
       <rect
         x={HUB.x - HUB.w / 2}
@@ -117,23 +117,23 @@ function JunctionMap() {
         width={HUB.w}
         height={HUB.h}
         rx={40}
-        fill="#0d1526"
-        stroke="rgba(245,185,66,0.5)"
+        fill="#141016"
+        stroke="rgba(227,34,153,0.5)"
         strokeWidth={1.4}
       />
-      <text x={HUB.x} y={HUB.y - 16} textAnchor="middle" fill="#f5b942" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.24em" }}>
+      <text x={HUB.x} y={HUB.y - 16} textAnchor="middle" fill="#e32299" fontSize="7.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.24em" }}>
         {j.interchange.toUpperCase()}
       </text>
       <text x={HUB.x} y={HUB.y + 6} textAnchor="middle" fill="#f2f0e9" fontSize="19" style={{ fontFamily: "var(--font-display)" }}>
         {TECH_STACK.core}
       </text>
-      <text x={HUB.x} y={HUB.y + 26} textAnchor="middle" fill="#8b98b4" fontSize="8.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.06em" }}>
+      <text x={HUB.x} y={HUB.y + 26} textAnchor="middle" fill="#a596a9" fontSize="8.5" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.06em" }}>
         {TECH_STACK.coreSub.toUpperCase()}
       </text>
 
       {/* interchange rings where the lines meet the concourse */}
-      <circle cx={436} cy={HUB.y + HUB.h / 2 + 4} r={6.5} fill="#f7f8f5" stroke="#17181a" strokeWidth={2.2} />
-      <circle cx={524} cy={HUB.y + HUB.h / 2 + 4} r={6.5} fill="#f7f8f5" stroke="#17181a" strokeWidth={2.2} />
+      <circle cx={436} cy={HUB.y + HUB.h / 2 + 4} r={6.5} className="fill-paper stroke-ink" strokeWidth={2.2} />
+      <circle cx={524} cy={HUB.y + HUB.h / 2 + 4} r={6.5} className="fill-paper stroke-ink" strokeWidth={2.2} />
     </svg>
   );
 }
@@ -152,7 +152,7 @@ function JunctionLegend() {
         {j.legendOut}
       </span>
       <span className="flex items-center gap-2.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted">
-        <span aria-hidden className="h-0 w-7 border-t-2 border-dashed border-faint" />
+        <span aria-hidden className="h-0 w-7 border-t-2 border-dashed border-[#8b5cf6]/70" />
         {j.spur}
       </span>
     </div>
@@ -223,7 +223,8 @@ function JunctionMobile() {
 export default function TechStack() {
   return (
     <section className="relative overflow-hidden bg-paper py-20 md:py-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-dots opacity-35 mask-fade-b" />
+      {/* survey grid — the junction map's drafting paper */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-grid opacity-45 mask-fade-b" />
       <Container className="relative">
         <Reveal>
           <StationHead label={TECH_STACK.eyebrow} glyph="stack" meta="JUNCTION — NO MIGRATIONS" />

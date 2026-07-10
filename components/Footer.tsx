@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Location01Icon } from "@hugeicons/core-free-icons";
 import { SITE, NAV_LINKS, FOOTER } from "@/content/site";
 import { EqMark } from "@/components/ui/Logo";
 import { FooterWordmark, FooterStatus } from "@/components/footer/FooterWordmark";
@@ -7,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-night-line bg-night text-night-ink">
       {/* faint streetlight pool along the top edge */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(245,185,66,0.07),transparent)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(227,34,153,0.07),transparent)]" />
       <div className="container-px relative mx-auto max-w-[1120px]">
         {/* top: wordmark + description + links */}
         <div className="grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr] md:py-16">
@@ -17,7 +19,13 @@ export default function Footer() {
               {FOOTER.blurb}
             </p>
             <div className="mt-5 flex items-center gap-2 font-mono text-xs text-night-muted">
-              <span className="inline-block size-1.5 rounded-full bg-success" />
+              <HugeiconsIcon
+                icon={Location01Icon}
+                size={13}
+                strokeWidth={1.8}
+                className="shrink-0 text-success"
+                aria-hidden
+              />
               {FOOTER.madeIn} · 19.07°N
             </div>
           </div>
@@ -55,20 +63,12 @@ export default function Footer() {
                   {SITE.contactEmail}
                 </a>
               </li>
-              <li>
-                <a
-                  href={SITE.waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-night-ink/85 transition-colors hover:text-white"
-                >
-                  WhatsApp
-                </a>
-              </li>
               {FOOTER.socials.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-night-ink/60 transition-colors hover:text-white"
                   >
                     {s.label}

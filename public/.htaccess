@@ -1,0 +1,44 @@
+# Equator AI — static Next.js export on Hostinger (LiteSpeed/Apache).
+# This file is copied from public/ into the export root at build time.
+
+# Never list directory contents.
+Options -Indexes
+
+# Force HTTPS (Hostinger issues free SSL per domain).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Serve the exported not-found page for unknown URLs.
+ErrorDocument 404 /404.html
+
+# PWA manifest MIME type (not in every default Apache config).
+AddType application/manifest+json .webmanifest
+
+# The exported OG card is an extensionless PNG at /opengraph-image —
+# without this, Apache serves it as octet-stream and link previews break.
+<Files "opengraph-image">
+  ForceType image/png
+</Files>
+
+<IfModule mod_headers.c>
+  # JS/CSS/fonts in a Next export are content-hashed — cache forever.
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Images under /public keep their names — cache for a day only.
+  <FilesMatch "\.(png|jpe?g|webp|avif|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # HTML must revalidate so deploys show up immediately.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Compress text responses (LiteSpeed honours mod_deflate directives).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml
+</IfModule>

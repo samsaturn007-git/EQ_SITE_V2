@@ -5,8 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { NAV_LINKS } from "@/content/site";
-import { WhatsAppButton, WaitlistButton } from "@/components/ui/Button";
+import { WaitlistButton } from "@/components/ui/Button";
 import { EqMark } from "@/components/ui/Logo";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -83,15 +84,18 @@ export default function Nav() {
         data-state={dark ? "dark" : "light"}
         onMouseMove={onMove}
         onMouseLeave={onLeave}
-        className="liquid-nav mx-3 mt-3 flex h-14 max-w-[1160px] items-center justify-between gap-4 px-3 pl-5 md:mx-auto md:mt-4"
+        className="liquid-nav mx-3 mt-3 flex h-14 max-w-[1160px] items-center justify-between gap-4 px-4 md:mx-auto md:mt-4"
       >
-        <Link
-          href="/"
-          aria-label="Equator home"
-          className="flex items-center gap-2.5 rounded-full py-1 transition-transform duration-300 hover:scale-[1.02]"
-        >
-          <EqMark dark={dark} className="h-6" />
-        </Link>
+        {/* equal flex sides keep the link row on the pill's true center */}
+        <div className="flex flex-1 items-center justify-start">
+          <Link
+            href="/"
+            aria-label="Equator home"
+            className="flex items-center gap-2.5 rounded-full py-1 transition-transform duration-300 hover:scale-[1.02]"
+          >
+            <EqMark dark={dark} className="h-6" />
+          </Link>
+        </div>
 
         <nav
           className="hidden items-center gap-0.5 sm:flex"
@@ -99,10 +103,9 @@ export default function Nav() {
         >
           {NAV_LINKS.map((l) => {
             const active = pathname === l.href;
-            const isHovered = hovered === l.href;
-            const pixel = `absolute bottom-1 left-1/2 size-[5px] -translate-x-1/2 rounded-[1px] ${
-              dark ? "bg-white" : "bg-accent"
-            }`;
+            // The liquid-glass capsule is the only indicator: it rests on
+            // the active link and glides to whichever link is hovered.
+            const showBlob = hovered ? hovered === l.href : active;
             return (
               <Link
                 key={l.href}
@@ -120,7 +123,7 @@ export default function Nav() {
                 }`}
               >
                 {/* liquid-glass capsule that glides between hovered items */}
-                {isHovered &&
+                {showBlob &&
                   (reduced ? (
                     <span aria-hidden className={`nav-blob${dark ? " is-dark" : ""}`} />
                   ) : (
@@ -139,27 +142,18 @@ export default function Nav() {
                     />
                   ))}
                 <span className="relative z-[1]">{l.label}</span>
-                {active &&
-                  (reduced ? (
-                    <span className={pixel} />
-                  ) : (
-                    <motion.span
-                      layoutId="nav-pixel"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      className={pixel}
-                    />
-                  ))}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <WhatsAppButton
+        <div className="flex flex-1 items-center justify-end gap-2">
+          <WaitlistButton
             source="nav"
             variant={dark ? "cream" : "primary"}
             className="hidden text-sm md:inline-flex !px-4 !py-2.5"
           />
+          <ThemeToggle hero={dark} />
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
@@ -204,18 +198,11 @@ export default function Nav() {
                   }`}
                 >
                   {l.label}
-                  {active && (
-                    <span
-                      aria-hidden
-                      className="ml-auto size-[6px] self-center rounded-[1px] bg-accent"
-                    />
-                  )}
                 </Link>
               );
             })}
             <div className="flex flex-col gap-2 p-2 pt-3">
-              <WhatsAppButton source="nav-mobile" className="w-full" />
-              <WaitlistButton source="nav-mobile" className="w-full" />
+              <WaitlistButton source="nav-mobile" variant="primary" className="w-full" />
             </div>
           </motion.div>
         )}

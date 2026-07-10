@@ -7,6 +7,9 @@
 /.next/
 /out/
 
+# hostinger upload bundle (rebuilt by `npm run package:hostinger`)
+/equator-hostinger.zip
+
 # production
 /build
 
@@ -28,3 +31,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hero image masters — kept locally, only the optimized .webp is committed
+/assets/*-clean.png

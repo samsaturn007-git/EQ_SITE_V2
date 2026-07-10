@@ -5,34 +5,26 @@ import { CountUp } from "@/components/fx/CountUp";
 import { ISTClock } from "@/components/fx/LiveClock";
 import LiquidGlass from "@/components/fx/LiquidGlass";
 import { BeamGlow, BeamPath, NodeChip, Pulse } from "@/components/fx/beams";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  HeadsetIcon,
+  Edit02Icon,
+  FilterIcon,
+  StarIcon,
+  RupeeIcon,
+  Activity01Icon,
+  Loading03Icon,
+  Tick02Icon,
+  WhatsappIcon,
+} from "@hugeicons/core-free-icons";
 import { AGENTS, HERO, ORCHESTRATION } from "@/content/home";
 
 /**
  * Section D — the product, Cofounder register on Mumbai midnight.
- * Rebuilt as a sequence of numbered plates so the section reads like
- * a technical folio, not a scatter of cards:
- *
- *   PLATE 01 — the orchestration board (with a legend)
- *   PLATE 02 — the night shift, one console: feed + day report
- *   PLATE 03 — the staff, six agents as staff ID passes
- *   PLATE 04 — the control surface, WhatsApp + the approval rules
+ * Four figures in sequence: the orchestration board (with a legend),
+ * the night shift console (feed + day report), the staff roster, and
+ * the control surface (WhatsApp + the approval rules).
  */
-
-/* ================= plate header ================= */
-
-function PlateHead({ n, title }: { n: string; title: string }) {
-  return (
-    <div className="flex items-center gap-4">
-      <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-gold-soft">
-        Plate {n}
-      </span>
-      <span aria-hidden className="h-px flex-1 bg-night-line" />
-      <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-night-muted">
-        {title}
-      </span>
-    </div>
-  );
-}
 
 /* ================= orchestration board ================= */
 /*
@@ -82,15 +74,15 @@ function Waypoint({
   const tx = anchor === "middle" ? x : x + 12;
   return (
     <g>
-      <circle cx={x} cy={y} r={7} fill="#0d1526" stroke="rgba(245,185,66,0.5)" strokeWidth="1" />
-      <text x={x} y={y + 2.6} textAnchor="middle" fill="#f5b942" fontSize="7.5" style={{ fontFamily: "var(--font-mono)" }}>
+      <circle cx={x} cy={y} r={7} className="fill-night-2" stroke="rgba(227,34,153,0.5)" strokeWidth="1" />
+      <text x={x} y={y + 2.6} textAnchor="middle" fill="#e32299" fontSize="7.5" style={{ fontFamily: "var(--font-mono)" }}>
         {n}
       </text>
       <text
         x={tx}
         y={anchor === "middle" ? y - 13 : y + 2.6}
         textAnchor={anchor}
-        fill="#8b98b4"
+        className="fill-night-muted"
         fontSize="7.5"
         style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}
       >
@@ -111,8 +103,8 @@ function OrchestrationBoard() {
       <defs>
         <BeamGlow id="ob-glow" />
         <radialGradient id="ob-hubglow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#f5b942" stopOpacity="0.25" />
-          <stop offset="1" stopColor="#f5b942" stopOpacity="0" />
+          <stop offset="0" stopColor="#e32299" stopOpacity="0.25" />
+          <stop offset="1" stopColor="#e32299" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -124,7 +116,7 @@ function OrchestrationBoard() {
           cy={HUB.y}
           r={r}
           fill="none"
-          stroke="#8b98b4"
+          className="stroke-night-muted"
           strokeOpacity={0.09 - i * 0.025}
           strokeWidth="1"
         />
@@ -135,7 +127,7 @@ function OrchestrationBoard() {
         cy={HUB.y}
         r={82}
         fill="none"
-        stroke="rgba(245,185,66,0.12)"
+        stroke="rgba(227,34,153,0.12)"
         strokeWidth="0.8"
         strokeDasharray="1.5 7"
       />
@@ -148,8 +140,8 @@ function OrchestrationBoard() {
           dur="30s"
           repeatCount="indefinite"
         />
-        <circle cx={HUB.x + 82} cy={HUB.y} r={2.2} fill="#ffd98a" opacity="0.9" filter="url(#ob-glow)" />
-        <circle cx={HUB.x + 82} cy={HUB.y} r={1} fill="#fff6dd" />
+        <circle cx={HUB.x + 82} cy={HUB.y} r={2.2} className="fill-accent dark:fill-[#f9a8d8]" opacity="0.9" filter="url(#ob-glow)" />
+        <circle cx={HUB.x + 82} cy={HUB.y} r={1} className="fill-white dark:fill-[#fff0f8]" />
       </g>
 
       {/* wires */}
@@ -170,38 +162,47 @@ function OrchestrationBoard() {
       ))}
 
       {/* micro labels on the command/report wires — the board explains itself */}
-      <text x={(YOU.x + HUB.x) / 2} y={YOU.y - 16} textAnchor="middle" fill="#f5b942" fontSize="7.5" opacity="0.85" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
+      <text x={(YOU.x + HUB.x) / 2} y={YOU.y - 16} textAnchor="middle" fill="#e32299" fontSize="7.5" opacity="0.85" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
         COMMAND →
       </text>
-      <text x={(YOU.x + HUB.x) / 2} y={YOU.y + 26} textAnchor="middle" fill="#34d399" fontSize="7.5" opacity="0.85" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
+      <text x={(YOU.x + HUB.x) / 2} y={YOU.y + 26} textAnchor="middle" className="fill-success dark:fill-[#34d399]" fontSize="7.5" opacity="0.85" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.16em" }}>
         ← REPORT
       </text>
 
-      {/* pulses: command out (gold), reports back (emerald), tools sync */}
+      {/* pulses: command out (gold), reports back (emerald), departments
+          carry alternating pink/violet light, tools sync in marigold */}
       <Pulse href="#ob-you" dur={3.2} glow="ob-glow" />
       <Pulse href="#ob-you-back" dur={3.6} delay={1.6} tone="emerald" glow="ob-glow" />
       {DEPTS.map((_, i) => (
-        <Pulse key={i} href={`#ob-d${i}`} dur={4.2 + i * 0.5} delay={0.5 + i * 0.7} glow="ob-glow" r={2} />
+        <Pulse
+          key={i}
+          href={`#ob-d${i}`}
+          dur={4.2 + i * 0.5}
+          delay={0.5 + i * 0.7}
+          tone={i % 2 === 1 ? "violet" : "gold"}
+          glow="ob-glow"
+          r={2}
+        />
       ))}
       {TOOLS.map((_, i) => (
-        <Pulse key={i} href={`#ob-t${i}`} dur={5 + i} delay={i * 1.4} glow="ob-glow" r={1.7} />
+        <Pulse key={i} href={`#ob-t${i}`} dur={5 + i} delay={i * 1.4} tone="marigold" glow="ob-glow" r={1.7} />
       ))}
 
       {/* hub — sonar breathing out from the brain */}
       <circle cx={HUB.x} cy={HUB.y} r={95} fill="url(#ob-hubglow)" className="glow-pulse" />
       {[0, 2].map((begin) => (
-        <circle key={begin} cx={HUB.x} cy={HUB.y} r={52} fill="none" stroke="#f5b942" strokeWidth="1">
+        <circle key={begin} cx={HUB.x} cy={HUB.y} r={52} fill="none" stroke="#e32299" strokeWidth="1">
           <animate attributeName="r" values="52;100" dur="4s" begin={`${begin}s`} repeatCount="indefinite" />
           <animate attributeName="stroke-opacity" values="0.3;0" dur="4s" begin={`${begin}s`} repeatCount="indefinite" />
         </circle>
       ))}
-      <circle cx={HUB.x} cy={HUB.y} r={52} fill="#0d1526" stroke="rgba(245,185,66,0.55)" strokeWidth="1.4" />
-      <circle cx={HUB.x} cy={HUB.y} r={60} fill="none" stroke="rgba(245,185,66,0.16)" strokeWidth="1" />
-      <circle cx={HUB.x} cy={HUB.y} r={70} fill="none" stroke="rgba(245,185,66,0.07)" strokeWidth="1" />
-      <text x={HUB.x} y={HUB.y - 2} textAnchor="middle" fill="#f2f0e9" fontSize="16" style={{ fontFamily: "var(--font-display)" }}>
+      <circle cx={HUB.x} cy={HUB.y} r={52} className="fill-night-2" stroke="rgba(227,34,153,0.55)" strokeWidth="1.4" />
+      <circle cx={HUB.x} cy={HUB.y} r={60} fill="none" stroke="rgba(227,34,153,0.16)" strokeWidth="1" />
+      <circle cx={HUB.x} cy={HUB.y} r={70} fill="none" stroke="rgba(227,34,153,0.07)" strokeWidth="1" />
+      <text x={HUB.x} y={HUB.y - 2} textAnchor="middle" className="fill-night-ink" fontSize="16" style={{ fontFamily: "var(--font-display)" }}>
         Equator
       </text>
-      <text x={HUB.x} y={HUB.y + 16} textAnchor="middle" fill="#f5b942" fontSize="14" style={{ fontFamily: "var(--font-display)" }}>
+      <text x={HUB.x} y={HUB.y + 16} textAnchor="middle" fill="#e32299" fontSize="14" style={{ fontFamily: "var(--font-display)" }}>
         OS
       </text>
 
@@ -216,7 +217,7 @@ function OrchestrationBoard() {
             cx={d.x - 52 + 15}
             cy={d.y}
             r={2.4}
-            fill="#f5b942"
+            fill={i % 2 === 1 ? "#8b5cf6" : "#e32299"}
             className="twinkle"
             style={{ "--tw-d": `${i * 0.55}s`, "--tw-o": 1 } as React.CSSProperties}
           />
@@ -232,7 +233,7 @@ function OrchestrationBoard() {
       <Waypoint n="1" x={YOU.x} y={YOU.y - 46} label="YOU TEXT IT" anchor="middle" />
       <Waypoint n="2" x={HUB.x} y={HUB.y - 116} label="THE BRAIN ROUTES" anchor="middle" />
       <Waypoint n="3" x={556} y={26} label="AGENTS EXECUTE" anchor="middle" />
-      <text x={92} y={396} fill="#8b98b4" fontSize="9" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
+      <text x={92} y={396} className="fill-night-muted" fontSize="9" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>
         YOUR TOOLS, OPERATED — NOT REPLACED
       </text>
     </svg>
@@ -255,8 +256,8 @@ function BoardLegend() {
               aria-hidden
               className={`h-[2.5px] w-7 rounded-full ${
                 l.tone === "gold"
-                  ? "bg-gold shadow-[0_0_8px_rgba(245,185,66,0.7)]"
-                  : "bg-[#34d399] shadow-[0_0_8px_rgba(52,211,153,0.6)]"
+                  ? "bg-gold shadow-[0_0_8px_rgba(227,34,153,0.7)]"
+                  : "bg-success dark:bg-[#34d399] shadow-[0_0_8px_rgba(52,211,153,0.6)]"
               }`}
             />
           )}
@@ -270,9 +271,9 @@ function BoardLegend() {
 /* ================= night console: feed + report, one desk ================= */
 
 const STATE_STYLE: Record<string, string> = {
-  done: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
+  done: "border-success/30 bg-success/10 text-success dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300",
   running: "border-gold/30 bg-gold/10 text-gold-soft",
-  approval: "border-saffron/40 bg-saffron/10 text-[#f3b177]",
+  approval: "border-saffron/40 bg-saffron/10 text-[#8a4c14] dark:text-[#f3b177]",
 };
 
 function TaskFeed() {
@@ -281,7 +282,6 @@ function TaskFeed() {
       <div className="flex items-center justify-between border-b border-night-line pb-3.5">
         <p className="display text-[1.25rem] text-night-ink">{ORCHESTRATION.feedTitle}</p>
         <span className="flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-night-muted">
-          <span className="inline-block size-1.5 animate-pulse rounded-full bg-gold" />
           live
         </span>
       </div>
@@ -299,15 +299,13 @@ function TaskFeed() {
                   className={`flex w-fit items-center gap-1.5 justify-self-end rounded-full border px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.08em] sm:order-last ${STATE_STYLE[t.state]}`}
                 >
                   {t.state === "running" && (
-                    <span className="flex items-end gap-[2.5px]" aria-hidden>
-                      {[0, 1, 2].map((d) => (
-                        <span
-                          key={d}
-                          className="dot-typing inline-block size-[3px] rounded-full bg-gold-soft"
-                          style={{ "--tw-d": `${d * 0.18}s` } as React.CSSProperties}
-                        />
-                      ))}
-                    </span>
+                    <HugeiconsIcon
+                      icon={Loading03Icon}
+                      size={11}
+                      strokeWidth={2}
+                      className="shrink-0"
+                      aria-hidden
+                    />
                   )}
                   {ORCHESTRATION.states[t.state as keyof typeof ORCHESTRATION.states]}
                 </span>
@@ -345,7 +343,7 @@ function ReportCard() {
           </p>
           <p className="body-tight mt-1.5 text-night-muted">{r.revenueLabel}</p>
         </div>
-        <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-emerald-300">
+        <span className="rounded-full border border-success/30 bg-success/10 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-success dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
           {r.weekDelta}
         </span>
       </div>
@@ -372,10 +370,11 @@ function NightConsole() {
     <div className="relative">
       {/* streetlight pooling behind the glass so the lens has light to bend */}
       <div aria-hidden className="orb -left-24 -top-20 h-72 w-96 opacity-80" />
-      <div aria-hidden className="orb -bottom-24 -right-16 h-64 w-80 opacity-50" />
-      <LiquidGlass night className="rounded-2xl">
+      <div aria-hidden className="orb orb-violet -right-16 -top-24 h-64 w-80 opacity-70" />
+      <div aria-hidden className="orb orb-ember -bottom-24 -right-16 h-64 w-80 opacity-60" />
+      <LiquidGlass night streak={false} className="rounded-2xl">
         {/* console header */}
-        <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 md:px-6">
+        <div className="relative z-10 flex items-center justify-between gap-4 border-b border-night-line dark:border-white/10 px-5 py-3.5 md:px-6">
           <span className="flex items-baseline gap-3">
             <span className="display text-[1.1rem] text-night-ink">{c.title}</span>
             <span className="hidden font-mono text-[0.58rem] uppercase tracking-[0.2em] text-night-muted sm:inline">
@@ -383,7 +382,6 @@ function NightConsole() {
             </span>
           </span>
           <span className="flex items-center gap-2 font-mono text-xs text-gold-soft">
-            <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-gold" />
             <ISTClock />
             <span className="text-[0.6rem] uppercase tracking-[0.14em] text-night-muted">IST</span>
           </span>
@@ -394,8 +392,14 @@ function NightConsole() {
           <ReportCard />
         </div>
         {/* delivery strip */}
-        <div className="relative z-10 flex items-center gap-2.5 border-t border-white/10 px-5 py-3 md:px-6">
-          <span aria-hidden className="size-2 rounded-full bg-wa shadow-[0_0_8px_rgba(0,128,105,0.8)]" />
+        <div className="relative z-10 flex items-center gap-2.5 border-t border-night-line dark:border-white/10 px-5 py-3 md:px-6">
+          <HugeiconsIcon
+            icon={WhatsappIcon}
+            size={14}
+            strokeWidth={1.8}
+            className="shrink-0 text-wa dark:text-[#34d399]"
+            aria-hidden
+          />
           <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-night-muted">
             {c.footer}
           </span>
@@ -407,39 +411,25 @@ function NightConsole() {
 
 /* ================= agent icons (stroke-only, amber) ================= */
 
+const AGENT_ICONS = [
+  HeadsetIcon, // support
+  Edit02Icon, // content
+  FilterIcon, // sales funnel
+  StarIcon, // reviews
+  RupeeIcon, // finance
+  Activity01Icon, // ops
+];
+
 function AgentIcon({ index }: { index: number }) {
-  const common = {
-    fill: "none",
-    stroke: "var(--color-gold)",
-    strokeWidth: 1.5,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-  const icons = [
-    <svg key="0" viewBox="0 0 32 32" width="26" height="26" aria-hidden>
-      <path d="M6 18v-3a10 10 0 0 1 20 0v3" {...common} />
-      <rect x="4" y="17" width="6" height="8" rx="2" {...common} />
-      <rect x="22" y="17" width="6" height="8" rx="2" {...common} />
-      <path d="M26 25v1a4 4 0 0 1-4 4h-4" {...common} />
-    </svg>,
-    <svg key="1" viewBox="0 0 32 32" width="26" height="26" aria-hidden>
-      <path d="M6 26 20 12l4 4L10 30l-6 2 2-6Z" {...common} />
-      <path d="M22 10l4-4 4 4-4 4" {...common} />
-    </svg>,
-    <svg key="2" viewBox="0 0 32 32" width="26" height="26" aria-hidden>
-      <path d="M4 6h24l-9 11v9l-6 3v-12L4 6Z" {...common} />
-    </svg>,
-    <svg key="3" viewBox="0 0 32 32" width="26" height="26" aria-hidden>
-      <path d="m16 4 3.7 7.6 8.3 1.2-6 5.9 1.4 8.3L16 23l-7.4 4 1.4-8.3-6-5.9 8.3-1.2L16 4Z" {...common} />
-    </svg>,
-    <svg key="4" viewBox="0 0 32 32" width="26" height="26" aria-hidden>
-      <path d="M9 5h14M9 11h14M9 5c8 0 10 3 10 6s-2 6-10 6l10 10" {...common} />
-    </svg>,
-    <svg key="5" viewBox="0 0 32 32" width="26" height="26" aria-hidden>
-      <path d="M3 20h6l3-10 5 16 4-12 2 6h6" {...common} />
-    </svg>,
-  ];
-  return icons[index];
+  return (
+    <HugeiconsIcon
+      icon={AGENT_ICONS[index]}
+      size={26}
+      strokeWidth={1.5}
+      style={{ color: "var(--color-gold)" }}
+      aria-hidden
+    />
+  );
 }
 
 /* ================= staff pass ================= */
@@ -491,10 +481,12 @@ function StaffPass({
 
 export default function AgentCity() {
   return (
-    <section className="relative overflow-hidden bg-night py-20 text-night-ink md:py-32">
-      {/* midnight atmosphere */}
+    <section className="night-adaptive relative overflow-hidden bg-night py-20 text-night-ink md:py-32">
+      {/* midnight atmosphere — a sunset sky settling over shadow black */}
       <div className="pointer-events-none absolute inset-0 bg-grid-night opacity-25" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(245,185,66,0.14),transparent)]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(227,34,153,0.14),transparent)]" />
+      <div className="pointer-events-none absolute -top-24 right-[8%] h-[360px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.1),transparent)]" />
+      <div className="pointer-events-none absolute bottom-[12%] -left-32 h-[320px] w-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(245,166,35,0.06),transparent)]" />
 
       {/* editorial margin rail — xl+ only so it never overlaps the container */}
       <div
@@ -503,7 +495,7 @@ export default function AgentCity() {
       >
         <span className="w-px flex-1 bg-night-line" />
         <span className="label-vertical whitespace-nowrap text-night-muted">
-          ONE BRAIN — FIVE DEPARTMENTS — BOMBAY
+          YOUR BACK-OFFICE — RUN BY AI — BOMBAY
         </span>
         <span className="w-px flex-1 bg-night-line" />
       </div>
@@ -520,11 +512,11 @@ export default function AgentCity() {
 
         <div className="relative">
           <Reveal delay={0.08}>
-            {/* ORCHESTRATION.h2, split so "Zero" carries the didone accent */}
+            {/* ORCHESTRATION.h2, split so "AI" carries the didone accent */}
             <h2 className="display relative z-10 mt-10 max-w-3xl text-balance text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.95] !text-night-ink">
-              One brain. Five departments.{" "}
-              <span className="word-fashion text-gold-grad">Zero</span> new
-              software.
+              Your whole back-office, run by{" "}
+              <span className="word-fashion text-gold-grad">AI</span> — from
+              WhatsApp.
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
@@ -534,17 +526,14 @@ export default function AgentCity() {
           </Reveal>
         </div>
 
-        {/* PLATE 01 — the board */}
+        {/* the board */}
         <div className="mt-16">
-          <Reveal>
-            <PlateHead n="01" title={ORCHESTRATION.plates.board} />
-          </Reveal>
           <Reveal y={22}>
             <div className="mt-10 flex justify-center">
               <div
                 data-cursor="scan"
                 className="crop-marks relative w-full max-w-[640px]"
-                style={{ color: "rgba(245,185,66,0.5)" }}
+                style={{ color: "rgba(227,34,153,0.5)" }}
               >
                 <OrchestrationBoard />
               </div>
@@ -553,25 +542,19 @@ export default function AgentCity() {
           </Reveal>
         </div>
 
-        {/* PLATE 02 — the night shift, one console */}
+        {/* the night shift, one console */}
         <div className="mt-20">
-          <Reveal>
-            <PlateHead n="02" title={ORCHESTRATION.plates.night} />
-          </Reveal>
           <Reveal delay={0.08} y={20}>
-            <div data-cursor="scan" className="mt-10">
+            <div data-cursor="scan">
               <NightConsole />
             </div>
           </Reveal>
         </div>
 
-        {/* PLATE 03 — the staff */}
+        {/* the staff */}
         <div className="mt-20">
-          <Reveal>
-            <PlateHead n="03" title={ORCHESTRATION.plates.roster} />
-          </Reveal>
           <Reveal delay={0.06}>
-            <h3 className="display mt-8 text-[clamp(1.5rem,3vw,2.1rem)] !text-night-ink">
+            <h3 className="display text-[clamp(1.5rem,3vw,2.1rem)] !text-night-ink">
               {AGENTS.h2}
             </h3>
           </Reveal>
@@ -587,12 +570,9 @@ export default function AgentCity() {
           </Reveal>
         </div>
 
-        {/* PLATE 04 — the control surface */}
+        {/* the control surface */}
         <div className="mt-20">
-          <Reveal>
-            <PlateHead n="04" title={ORCHESTRATION.plates.control} />
-          </Reveal>
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <div>
                 <h3 className="display text-balance text-[clamp(1.7rem,3.4vw,2.5rem)] !text-night-ink">
@@ -608,13 +588,14 @@ export default function AgentCity() {
                       key={r.label}
                       className="flex items-center gap-2 rounded-full border border-night-line bg-night-2/80 px-3.5 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-night-muted"
                     >
-                      <span
-                        aria-hidden
-                        className={`size-1.5 rounded-full ${
-                          r.tone === "gold"
-                            ? "bg-gold shadow-[0_0_6px_rgba(245,185,66,0.9)]"
-                            : "bg-[#34d399] shadow-[0_0_6px_rgba(52,211,153,0.8)]"
+                      <HugeiconsIcon
+                        icon={Tick02Icon}
+                        size={12}
+                        strokeWidth={2.2}
+                        className={`shrink-0 ${
+                          r.tone === "gold" ? "text-gold" : "text-success dark:text-[#34d399]"
                         }`}
+                        aria-hidden
                       />
                       {r.label}
                     </li>
