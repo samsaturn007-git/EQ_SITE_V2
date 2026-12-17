@@ -1,14 +1,16 @@
-# Equator AI — Marketing Website
+# Equator AI · Product website
 
-The public marketing site for **Equator AI** — an AI operating system that runs the
-back-office of Indian small and medium businesses (marketing, sales, CRM, support,
-finance ops) through coordinated AI agents, controlled by the owner from WhatsApp.
+A Next.js site that explains how a small business owner could manage marketing, sales and support through WhatsApp. The site pairs illustrated scenes of Mumbai with example conversations, industry pages and an interactive pricing estimate.
 
-Design language: **"A Bombay lab"** — the editorial restraint of
-[generalintelligencecompany.com](https://www.generalintelligencecompany.com) plus the
-product confidence of [cofounder.co](https://cofounder.co), re-grounded in navy ink,
-teal, warm paper, and a sparing saffron accent. The signature visual device is the
-`<WhatsAppMock>` — plausible product UI as WhatsApp conversations, Hinglish included.
+![Equator AI homepage over a pixel-art view of Mumbai at night](docs/screenshots/mumbai-at-night.png)
+
+## Explore the product story
+
+Start with a business category, then open pricing and change the expected usage. The [estimator](components/pricing/UsageEstimator.tsx) translates activity into an estimate using the figures in [pricing.ts](content/pricing.ts). This keeps the assumptions visible when a tier changes.
+
+The message threads are examples. Their mix of English and Hinglish illustrates the intended product experience. The waitlist and contact links have separate configuration.
+
+![Pricing tiers in the light theme with the featured plan highlighted](docs/screenshots/plans.png)
 
 ## Tech stack
 
